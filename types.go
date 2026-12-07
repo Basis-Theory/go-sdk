@@ -21356,6 +21356,7 @@ var (
 	tokenExtrasFieldDeduplicationBehavior = big.NewInt(1 << 2)
 	tokenExtrasFieldNetworkTokenIDs       = big.NewInt(1 << 3)
 	tokenExtrasFieldDecryptedPayload      = big.NewInt(1 << 4)
+	tokenExtrasFieldDecryptionFailed      = big.NewInt(1 << 5)
 )
 
 type TokenExtras struct {
@@ -21364,6 +21365,7 @@ type TokenExtras struct {
 	DeduplicationBehavior *string                      `json:"deduplication_behavior,omitempty" url:"deduplication_behavior,omitempty"`
 	NetworkTokenIDs       []string                     `json:"network_token_ids,omitempty" url:"network_token_ids,omitempty"`
 	DecryptedPayload      *bool                        `json:"decrypted_payload,omitempty" url:"decrypted_payload,omitempty"`
+	DecryptionFailed      *bool                        `json:"decryption_failed,omitempty" url:"decryption_failed,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -21405,6 +21407,13 @@ func (t *TokenExtras) GetDecryptedPayload() *bool {
 		return nil
 	}
 	return t.DecryptedPayload
+}
+
+func (t *TokenExtras) GetDecryptionFailed() *bool {
+	if t == nil {
+		return nil
+	}
+	return t.DecryptionFailed
 }
 
 func (t *TokenExtras) GetExtraProperties() map[string]interface{} {
@@ -21454,6 +21463,13 @@ func (t *TokenExtras) SetNetworkTokenIDs(networkTokenIDs []string) {
 func (t *TokenExtras) SetDecryptedPayload(decryptedPayload *bool) {
 	t.DecryptedPayload = decryptedPayload
 	t.require(tokenExtrasFieldDecryptedPayload)
+}
+
+// SetDecryptionFailed sets the DecryptionFailed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TokenExtras) SetDecryptionFailed(decryptionFailed *bool) {
+	t.DecryptionFailed = decryptionFailed
+	t.require(tokenExtrasFieldDecryptionFailed)
 }
 
 func (t *TokenExtras) UnmarshalJSON(data []byte) error {
