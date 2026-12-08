@@ -72,6 +72,30 @@ func TestIdempotencyHeader(t *testing.T) {
 	}
 }
 
+func TestTokenDeduplication(t *testing.T) {
+	client := NewPrivateClient()
+	request := &basistheory.CreateTokenRequest{
+		Type:                  StringPtr("token"),
+		Data:                  "Sensitive Value " + uuid.NewString(),
+		FingerprintExpression: StringPtr("{{ data }}"),
+		DeduplicateToken:      BoolPtr(true),
+	}
+
+	token, err := client.Tokens.Create(context.TODO(), request)
+	FailIfError(t, "Failed to create token", err)
+	tokenId := *token.ID
+	t.Cleanup(func() {
+		CleanupToken(t, client, tokenId)
+	})
+
+	duplicate, err := client.Tokens.Create(context.TODO(), request)
+	FailIfError(t, "Failed to create duplicate token", err)
+
+	if *duplicate.ID != tokenId {
+		t.Errorf("Expected duplicate token id to be %s but was %s", tokenId, *duplicate.ID)
+	}
+}
+
 func TestListV2PaginationWithIteration(t *testing.T) {
 	client := NewPrivateClient()
 
