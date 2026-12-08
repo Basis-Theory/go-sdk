@@ -1,3 +1,10 @@
+# [8.2.0](https://github.com/Basis-Theory/go-sdk/compare/v8.1.0...v8.2.0) (2026-12-08)
+
+
+### Features
+
+* **ENG-15089:** expose decryption_failed on token extras in Go SDK ([#153](https://github.com/Basis-Theory/go-sdk/issues/153)) ([abc67c2](https://github.com/Basis-Theory/go-sdk/commit/abc67c28694c6512c95d33914130f46a222101b4))
+
 # [8.1.0](https://github.com/Basis-Theory/go-sdk/compare/v8.0.0...v8.1.0) (2026-11-17)
 
 
