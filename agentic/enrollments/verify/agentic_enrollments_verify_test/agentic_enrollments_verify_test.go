@@ -10,10 +10,10 @@ import (
 	os "os"
 	testing "testing"
 
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
-	enrollments "github.com/Basis-Theory/go-sdk/v8/agentic/enrollments"
-	client "github.com/Basis-Theory/go-sdk/v8/client"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	enrollments "github.com/Basis-Theory/go-sdk/v9/agentic/enrollments"
+	client "github.com/Basis-Theory/go-sdk/v9/client"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 	require "github.com/stretchr/testify/require"
 )
 

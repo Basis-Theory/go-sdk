@@ -3,9 +3,9 @@
 package merchant
 
 import (
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
 )
 
 var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{
@@ -21,6 +21,21 @@ var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{
 	},
 	404: func(apiError *core.APIError) error {
 		return &basistheory.NotFoundError{
+			APIError: apiError,
+		}
+	},
+	400: func(apiError *core.APIError) error {
+		return &basistheory.BadRequestError{
+			APIError: apiError,
+		}
+	},
+	409: func(apiError *core.APIError) error {
+		return &basistheory.ConflictError{
+			APIError: apiError,
+		}
+	},
+	422: func(apiError *core.APIError) error {
+		return &basistheory.UnprocessableEntityError{
 			APIError: apiError,
 		}
 	},

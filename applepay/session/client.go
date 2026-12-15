@@ -6,10 +6,10 @@ import (
 	context "context"
 	os "os"
 
-	applepay "github.com/Basis-Theory/go-sdk/v8/applepay"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	applepay "github.com/Basis-Theory/go-sdk/v9/applepay"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 )
 
 type Client struct {
@@ -42,14 +42,14 @@ func (c *Client) Create(
 	ctx context.Context,
 	request *applepay.ApplePaySessionRequest,
 	opts ...option.RequestOption,
-) (string, error) {
+) (any, error) {
 	response, err := c.WithRawResponse.Create(
 		ctx,
 		request,
 		opts...,
 	)
 	if err != nil {
-		return "", err
+		return nil, err
 	}
 	return response.Body, nil
 }

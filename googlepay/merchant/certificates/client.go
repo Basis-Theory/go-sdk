@@ -6,11 +6,11 @@ import (
 	context "context"
 	os "os"
 
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	merchant "github.com/Basis-Theory/go-sdk/v8/googlepay/merchant"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	merchant "github.com/Basis-Theory/go-sdk/v9/googlepay/merchant"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 )
 
 type Client struct {
@@ -62,17 +62,17 @@ func (c *Client) Delete(
 	merchantID string,
 	id string,
 	opts ...option.RequestOption,
-) error {
-	_, err := c.WithRawResponse.Delete(
+) (*basistheory.GooglePayMerchantCertificates, error) {
+	response, err := c.WithRawResponse.Delete(
 		ctx,
 		merchantID,
 		id,
 		opts...,
 	)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	return nil
+	return response.Body, nil
 }
 
 func (c *Client) Create(

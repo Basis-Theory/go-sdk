@@ -3,7 +3,7 @@
 package option
 
 import (
-	core "github.com/Basis-Theory/go-sdk/v8/core"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
 	http "net/http"
 	url "net/url"
 )

@@ -6,10 +6,10 @@
     "packageName": "basistheory",
     "union": "v1"
   },
-  "originGitCommit": "1a251c32c216e857312bc666cfe63d8a7604e6da",
+  "originGitCommit": "366d608338decda0e51e7f4358d1d11a98defcad",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "8.0.0",
+  "requestedVersion": "9.0.0",
   "ciProvider": "github",
-  "sdkVersion": "v8.0.0"
+  "sdkVersion": "v9.0.0"
 }

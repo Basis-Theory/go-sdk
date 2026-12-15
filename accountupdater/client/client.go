@@ -5,10 +5,10 @@ package client
 import (
 	os "os"
 
-	jobs "github.com/Basis-Theory/go-sdk/v8/accountupdater/jobs"
-	realtime "github.com/Basis-Theory/go-sdk/v8/accountupdater/realtime"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
+	jobs "github.com/Basis-Theory/go-sdk/v9/accountupdater/jobs"
+	realtime "github.com/Basis-Theory/go-sdk/v9/accountupdater/realtime"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
 )
 
 type Client struct {

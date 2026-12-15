@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Basis-Theory/go-sdk/v8/core"
+	"github.com/Basis-Theory/go-sdk/v9/core"
 )
 
 type TestPageResponse struct {
