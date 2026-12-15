@@ -5,15 +5,15 @@ package client
 import (
 	os "os"
 
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
-	connections "github.com/Basis-Theory/go-sdk/v8/tenants/connections"
-	invitations "github.com/Basis-Theory/go-sdk/v8/tenants/invitations"
-	members "github.com/Basis-Theory/go-sdk/v8/tenants/members"
-	merchants "github.com/Basis-Theory/go-sdk/v8/tenants/merchants"
-	owner "github.com/Basis-Theory/go-sdk/v8/tenants/owner"
-	securitycontact "github.com/Basis-Theory/go-sdk/v8/tenants/securitycontact"
-	self "github.com/Basis-Theory/go-sdk/v8/tenants/self"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
+	connections "github.com/Basis-Theory/go-sdk/v9/tenants/connections"
+	invitations "github.com/Basis-Theory/go-sdk/v9/tenants/invitations"
+	members "github.com/Basis-Theory/go-sdk/v9/tenants/members"
+	merchants "github.com/Basis-Theory/go-sdk/v9/tenants/merchants"
+	owner "github.com/Basis-Theory/go-sdk/v9/tenants/owner"
+	securitycontact "github.com/Basis-Theory/go-sdk/v9/tenants/securitycontact"
+	self "github.com/Basis-Theory/go-sdk/v9/tenants/self"
 )
 
 type Client struct {

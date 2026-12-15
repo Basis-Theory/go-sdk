@@ -8,7 +8,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/Basis-Theory/go-sdk/v8/core"
+	"github.com/Basis-Theory/go-sdk/v9/core"
 )
 
 // ErrorCodes maps HTTP status codes to error constructors.

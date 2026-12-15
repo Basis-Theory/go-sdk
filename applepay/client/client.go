@@ -6,13 +6,13 @@ import (
 	context "context"
 	os "os"
 
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
-	domain "github.com/Basis-Theory/go-sdk/v8/applepay/domain"
-	client "github.com/Basis-Theory/go-sdk/v8/applepay/merchant/client"
-	session "github.com/Basis-Theory/go-sdk/v8/applepay/session"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	domain "github.com/Basis-Theory/go-sdk/v9/applepay/domain"
+	client "github.com/Basis-Theory/go-sdk/v9/applepay/merchant/client"
+	session "github.com/Basis-Theory/go-sdk/v9/applepay/session"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 )
 
 type Client struct {

@@ -50,8 +50,8 @@ package example
 import (
     context "context"
 
-    client "github.com/Basis-Theory/go-sdk/v8/client"
-    option "github.com/Basis-Theory/go-sdk/v8/option"
+    client "github.com/Basis-Theory/go-sdk/v9/client"
+    option "github.com/Basis-Theory/go-sdk/v9/option"
 )
 
 func do() {

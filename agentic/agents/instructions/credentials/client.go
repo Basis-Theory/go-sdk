@@ -6,11 +6,11 @@ import (
 	context "context"
 	os "os"
 
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
-	instructions "github.com/Basis-Theory/go-sdk/v8/agentic/agents/instructions"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	instructions "github.com/Basis-Theory/go-sdk/v9/agentic/agents/instructions"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 )
 
 type Client struct {

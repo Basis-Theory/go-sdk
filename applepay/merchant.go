@@ -4,7 +4,7 @@ package applepay
 
 import (
 	json "encoding/json"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
 	big "math/big"
 )
 
@@ -52,4 +52,38 @@ func (a *ApplePayMerchantRegisterRequest) MarshalJSON() ([]byte, error) {
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
 	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	merchantListRequestFieldStart = big.NewInt(1 << 0)
+	merchantListRequestFieldSize  = big.NewInt(1 << 1)
+)
+
+type MerchantListRequest struct {
+	Start *string `json:"-" url:"start,omitempty"`
+	Size  *int    `json:"-" url:"size,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (m *MerchantListRequest) require(field *big.Int) {
+	if m.explicitFields == nil {
+		m.explicitFields = big.NewInt(0)
+	}
+	m.explicitFields.Or(m.explicitFields, field)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MerchantListRequest) SetStart(start *string) {
+	m.Start = start
+	m.require(merchantListRequestFieldStart)
+}
+
+// SetSize sets the Size field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MerchantListRequest) SetSize(size *int) {
+	m.Size = size
+	m.require(merchantListRequestFieldSize)
 }

@@ -4,7 +4,7 @@ package merchant
 
 import (
 	json "encoding/json"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
 	big "math/big"
 )
 
@@ -88,4 +88,38 @@ func (a *ApplePayMerchantCertificatesRegisterRequest) MarshalJSON() ([]byte, err
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
 	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	certificatesListRequestFieldStart = big.NewInt(1 << 0)
+	certificatesListRequestFieldSize  = big.NewInt(1 << 1)
+)
+
+type CertificatesListRequest struct {
+	Start *string `json:"-" url:"start,omitempty"`
+	Size  *int    `json:"-" url:"size,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CertificatesListRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CertificatesListRequest) SetStart(start *string) {
+	c.Start = start
+	c.require(certificatesListRequestFieldStart)
+}
+
+// SetSize sets the Size field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CertificatesListRequest) SetSize(size *int) {
+	c.Size = size
+	c.require(certificatesListRequestFieldSize)
 }

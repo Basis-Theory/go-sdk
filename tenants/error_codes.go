@@ -3,9 +3,9 @@
 package tenants
 
 import (
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
 )
 
 var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{

@@ -6,11 +6,11 @@ import (
 	context "context"
 	http "net/http"
 
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	googlepay "github.com/Basis-Theory/go-sdk/v8/googlepay"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	googlepay "github.com/Basis-Theory/go-sdk/v9/googlepay"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 )
 
 type RawClient struct {
@@ -82,7 +82,7 @@ func (r *RawClient) Delete(
 	ctx context.Context,
 	id string,
 	opts ...option.RequestOption,
-) (*core.Response[any], error) {
+) (*core.Response[*basistheory.GooglePayMerchant], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -97,6 +97,7 @@ func (r *RawClient) Delete(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	var response *basistheory.GooglePayMerchant
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -108,16 +109,17 @@ func (r *RawClient) Delete(
 			BodyProperties:  options.BodyProperties,
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
+			Response:        &response,
 			ErrorDecoder:    internal.NewErrorDecoder(googlepay.ErrorCodes),
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[any]{
+	return &core.Response[*basistheory.GooglePayMerchant]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
-		Body:       nil,
+		Body:       response,
 	}, nil
 }
 

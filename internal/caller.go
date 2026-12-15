@@ -12,7 +12,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/Basis-Theory/go-sdk/v8/core"
+	"github.com/Basis-Theory/go-sdk/v9/core"
 )
 
 const (

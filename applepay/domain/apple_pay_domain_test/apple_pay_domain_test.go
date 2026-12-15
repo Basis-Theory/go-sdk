@@ -10,9 +10,9 @@ import (
 	os "os"
 	testing "testing"
 
-	applepay "github.com/Basis-Theory/go-sdk/v8/applepay"
-	client "github.com/Basis-Theory/go-sdk/v8/client"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	applepay "github.com/Basis-Theory/go-sdk/v9/applepay"
+	client "github.com/Basis-Theory/go-sdk/v9/client"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 	require "github.com/stretchr/testify/require"
 )
 
