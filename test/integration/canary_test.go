@@ -12,11 +12,11 @@ import (
 	"testing"
 	"time"
 
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
 	"github.com/google/uuid"
 
-	basistheoryclient "github.com/Basis-Theory/go-sdk/v8/client"
-	"github.com/Basis-Theory/go-sdk/v8/option"
+	basistheoryclient "github.com/Basis-Theory/go-sdk/v9/client"
+	"github.com/Basis-Theory/go-sdk/v9/option"
 )
 
 func TestTenantSelf(t *testing.T) {

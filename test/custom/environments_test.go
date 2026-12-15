@@ -3,7 +3,7 @@ package custom
 import (
 	"testing"
 
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
 )
 
 // Pins the host each environment resolves to. Us and Eu both resolved to the
