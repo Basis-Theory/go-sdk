@@ -66,5 +66,11 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-go-sdk: 1.43.0
-current_generation: d8aa035697833547faf96e3fb2638ed9cbf80115
+  - commit_sha: 52b341ed9fd96b3d608666ebd504650144b94929
+    tree_hash: dfbf32562956d9e8c073051b64c763aa59c8f734
+    timestamp: 2026-12-15T22:29:31.809Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-go-sdk: 1.43.0
+current_generation: 52b341ed9fd96b3d608666ebd504650144b94929
 patches: []
