@@ -10,9 +10,10 @@ import (
 	os "os"
 	testing "testing"
 
-	applepay "github.com/Basis-Theory/go-sdk/v8/applepay"
-	client "github.com/Basis-Theory/go-sdk/v8/client"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	applepay "github.com/Basis-Theory/go-sdk/v9/applepay"
+	client "github.com/Basis-Theory/go-sdk/v9/client"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 	require "github.com/stretchr/testify/require"
 )
 
@@ -111,7 +112,7 @@ func TestApplePayMerchantDeleteWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithAPIKey("test-value"),
 	)
-	invocationErr := client.ApplePay.Merchant.Delete(
+	_, invocationErr := client.ApplePay.Merchant.Delete(
 		context.TODO(),
 		"id",
 		option.WithHTTPHeader(
@@ -121,6 +122,37 @@ func TestApplePayMerchantDeleteWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestApplePayMerchantDeleteWithWireMock", "DELETE", "/apple-pay/merchant-registration/id", nil, 1)
+}
+
+func TestApplePayMerchantListWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-value"),
+	)
+	request := &applepay.MerchantListRequest{
+		Start: basistheory.String(
+			"start",
+		),
+		Size: basistheory.Int(
+			1,
+		),
+	}
+	_, invocationErr := client.ApplePay.Merchant.List(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestApplePayMerchantListWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestApplePayMerchantListWithWireMock", "GET", "/apple-pay/merchant-registration", map[string]interface{}{"start": "start", "size": "1"}, 1)
 }
 
 func TestApplePayMerchantCreateWithWireMock(

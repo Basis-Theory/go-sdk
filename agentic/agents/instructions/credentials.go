@@ -4,8 +4,8 @@ package instructions
 
 import (
 	json "encoding/json"
-	v8 "github.com/Basis-Theory/go-sdk/v8"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
+	v9 "github.com/Basis-Theory/go-sdk/v9"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
 	big "math/big"
 )
 
@@ -18,13 +18,13 @@ var (
 )
 
 type GetCredentialsRequest struct {
-	Products []*v8.Product `json:"products,omitempty" url:"-"`
+	Products []*v9.Product `json:"products,omitempty" url:"-"`
 	// Required for card (Visa/Mastercard) instructions unless provided at instruction
 	// creation. Not used for `spt` instructions.
-	Merchant        *v8.AgenticMerchant `json:"merchant,omitempty" url:"-"`
-	Amount          *v8.Amount          `json:"amount,omitempty" url:"-"`
-	DeliveryMethod  *v8.DeliveryMethod  `json:"delivery_method,omitempty" url:"-"`
-	ShippingAddress *v8.ShippingAddress `json:"shipping_address,omitempty" url:"-"`
+	Merchant        *v9.AgenticMerchant `json:"merchant,omitempty" url:"-"`
+	Amount          *v9.Amount          `json:"amount,omitempty" url:"-"`
+	DeliveryMethod  *v9.DeliveryMethod  `json:"delivery_method,omitempty" url:"-"`
+	ShippingAddress *v9.ShippingAddress `json:"shipping_address,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -39,35 +39,35 @@ func (g *GetCredentialsRequest) require(field *big.Int) {
 
 // SetProducts sets the Products field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetCredentialsRequest) SetProducts(products []*v8.Product) {
+func (g *GetCredentialsRequest) SetProducts(products []*v9.Product) {
 	g.Products = products
 	g.require(getCredentialsRequestFieldProducts)
 }
 
 // SetMerchant sets the Merchant field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetCredentialsRequest) SetMerchant(merchant *v8.AgenticMerchant) {
+func (g *GetCredentialsRequest) SetMerchant(merchant *v9.AgenticMerchant) {
 	g.Merchant = merchant
 	g.require(getCredentialsRequestFieldMerchant)
 }
 
 // SetAmount sets the Amount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetCredentialsRequest) SetAmount(amount *v8.Amount) {
+func (g *GetCredentialsRequest) SetAmount(amount *v9.Amount) {
 	g.Amount = amount
 	g.require(getCredentialsRequestFieldAmount)
 }
 
 // SetDeliveryMethod sets the DeliveryMethod field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetCredentialsRequest) SetDeliveryMethod(deliveryMethod *v8.DeliveryMethod) {
+func (g *GetCredentialsRequest) SetDeliveryMethod(deliveryMethod *v9.DeliveryMethod) {
 	g.DeliveryMethod = deliveryMethod
 	g.require(getCredentialsRequestFieldDeliveryMethod)
 }
 
 // SetShippingAddress sets the ShippingAddress field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetCredentialsRequest) SetShippingAddress(shippingAddress *v8.ShippingAddress) {
+func (g *GetCredentialsRequest) SetShippingAddress(shippingAddress *v9.ShippingAddress) {
 	g.ShippingAddress = shippingAddress
 	g.require(getCredentialsRequestFieldShippingAddress)
 }

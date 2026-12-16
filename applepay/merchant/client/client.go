@@ -4,14 +4,15 @@ package client
 
 import (
 	context "context"
+	http "net/http"
 	os "os"
 
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
-	applepay "github.com/Basis-Theory/go-sdk/v8/applepay"
-	certificates "github.com/Basis-Theory/go-sdk/v8/applepay/merchant/certificates"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	applepay "github.com/Basis-Theory/go-sdk/v9/applepay"
+	certificates "github.com/Basis-Theory/go-sdk/v9/applepay/merchant/certificates"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 )
 
 type Client struct {
@@ -62,16 +63,79 @@ func (c *Client) Delete(
 	ctx context.Context,
 	id string,
 	opts ...option.RequestOption,
-) error {
-	_, err := c.WithRawResponse.Delete(
+) (*basistheory.ApplePayMerchant, error) {
+	response, err := c.WithRawResponse.Delete(
 		ctx,
 		id,
 		opts...,
 	)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	return nil
+	return response.Body, nil
+}
+
+func (c *Client) List(
+	ctx context.Context,
+	request *applepay.MerchantListRequest,
+	opts ...option.RequestOption,
+) (*core.Page[*string, *basistheory.ApplePayMerchant, *basistheory.ApplePayMerchantApplePayMerchantListResponse], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		c.baseURL,
+		"https://api.basistheory.com",
+	)
+	endpointURL := baseURL + "/apple-pay/merchant-registration"
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	headers := internal.MergeHeaders(
+		c.options.ToHeader(),
+		options.ToHeader(),
+	)
+	prepareCall := func(pageRequest *core.PageRequest[*string]) *internal.CallParams {
+		if pageRequest.Cursor != nil {
+			queryParams.Set("start", *pageRequest.Cursor)
+		}
+		nextURL := endpointURL
+		if len(queryParams) > 0 {
+			nextURL += "?" + queryParams.Encode()
+		}
+		return &internal.CallParams{
+			URL:             nextURL,
+			Method:          http.MethodGet,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Response:        pageRequest.Response,
+			ErrorDecoder:    internal.NewErrorDecoder(basistheory.ErrorCodes),
+		}
+	}
+	readPageResponse := func(response *basistheory.ApplePayMerchantApplePayMerchantListResponse) *core.PageResponse[*string, *basistheory.ApplePayMerchant, *basistheory.ApplePayMerchantApplePayMerchantListResponse] {
+		var zeroValue *string
+		var next *string
+		if response.Pagination != nil {
+			next = response.Pagination.Next
+		}
+		results := response.GetData()
+		return &core.PageResponse[*string, *basistheory.ApplePayMerchant, *basistheory.ApplePayMerchantApplePayMerchantListResponse]{
+			Results:  results,
+			Response: response,
+			Next:     next,
+			Done:     next == zeroValue,
+		}
+	}
+	pager := internal.NewCursorPager(
+		c.caller,
+		prepareCall,
+		readPageResponse,
+	)
+	return pager.GetPage(ctx, request.Start)
 }
 
 func (c *Client) Create(

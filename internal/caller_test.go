@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Basis-Theory/go-sdk/v8/core"
+	"github.com/Basis-Theory/go-sdk/v9/core"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -4,8 +4,8 @@ package tenants
 
 import (
 	json "encoding/json"
-	v8 "github.com/Basis-Theory/go-sdk/v8"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
+	v9 "github.com/Basis-Theory/go-sdk/v9"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
 	big "math/big"
 )
 
@@ -72,7 +72,7 @@ var (
 )
 
 type InvitationsListRequest struct {
-	Status *v8.TenantInvitationStatus `json:"-" url:"status,omitempty"`
+	Status *v9.TenantInvitationStatus `json:"-" url:"status,omitempty"`
 	Page   *int                       `json:"-" url:"page,omitempty"`
 	Start  *string                    `json:"-" url:"start,omitempty"`
 	Size   *int                       `json:"-" url:"size,omitempty"`
@@ -90,7 +90,7 @@ func (i *InvitationsListRequest) require(field *big.Int) {
 
 // SetStatus sets the Status field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (i *InvitationsListRequest) SetStatus(status *v8.TenantInvitationStatus) {
+func (i *InvitationsListRequest) SetStatus(status *v9.TenantInvitationStatus) {
 	i.Status = status
 	i.require(invitationsListRequestFieldStatus)
 }

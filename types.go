@@ -5,7 +5,7 @@ package basistheory
 import (
 	json "encoding/json"
 	fmt "fmt"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
 	big "math/big"
 	time "time"
 )
@@ -2117,6 +2117,106 @@ func (a *ApplePayMerchant) String() string {
 }
 
 var (
+	applePayMerchantApplePayMerchantListResponseFieldPagination = big.NewInt(1 << 0)
+	applePayMerchantApplePayMerchantListResponseFieldData       = big.NewInt(1 << 1)
+)
+
+type ApplePayMerchantApplePayMerchantListResponse struct {
+	Pagination *ApplePayMerchantListPagination `json:"pagination,omitempty" url:"pagination,omitempty"`
+	Data       []*ApplePayMerchant             `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *ApplePayMerchantApplePayMerchantListResponse) GetPagination() *ApplePayMerchantListPagination {
+	if a == nil {
+		return nil
+	}
+	return a.Pagination
+}
+
+func (a *ApplePayMerchantApplePayMerchantListResponse) GetData() []*ApplePayMerchant {
+	if a == nil {
+		return nil
+	}
+	return a.Data
+}
+
+func (a *ApplePayMerchantApplePayMerchantListResponse) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *ApplePayMerchantApplePayMerchantListResponse) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetPagination sets the Pagination field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplePayMerchantApplePayMerchantListResponse) SetPagination(pagination *ApplePayMerchantListPagination) {
+	a.Pagination = pagination
+	a.require(applePayMerchantApplePayMerchantListResponseFieldPagination)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplePayMerchantApplePayMerchantListResponse) SetData(data []*ApplePayMerchant) {
+	a.Data = data
+	a.require(applePayMerchantApplePayMerchantListResponseFieldData)
+}
+
+func (a *ApplePayMerchantApplePayMerchantListResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ApplePayMerchantApplePayMerchantListResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = ApplePayMerchantApplePayMerchantListResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *ApplePayMerchantApplePayMerchantListResponse) MarshalJSON() ([]byte, error) {
+	type embed ApplePayMerchantApplePayMerchantListResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *ApplePayMerchantApplePayMerchantListResponse) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
 	applePayMerchantCertificatesFieldID                                        = big.NewInt(1 << 0)
 	applePayMerchantCertificatesFieldTenantID                                  = big.NewInt(1 << 1)
 	applePayMerchantCertificatesFieldDomain                                    = big.NewInt(1 << 2)
@@ -2330,6 +2430,206 @@ func (a *ApplePayMerchantCertificates) MarshalJSON() ([]byte, error) {
 }
 
 func (a *ApplePayMerchantCertificates) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	applePayMerchantCertificatesApplePayMerchantListResponseFieldPagination = big.NewInt(1 << 0)
+	applePayMerchantCertificatesApplePayMerchantListResponseFieldData       = big.NewInt(1 << 1)
+)
+
+type ApplePayMerchantCertificatesApplePayMerchantListResponse struct {
+	Pagination *ApplePayMerchantListPagination `json:"pagination,omitempty" url:"pagination,omitempty"`
+	Data       []*ApplePayMerchantCertificates `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *ApplePayMerchantCertificatesApplePayMerchantListResponse) GetPagination() *ApplePayMerchantListPagination {
+	if a == nil {
+		return nil
+	}
+	return a.Pagination
+}
+
+func (a *ApplePayMerchantCertificatesApplePayMerchantListResponse) GetData() []*ApplePayMerchantCertificates {
+	if a == nil {
+		return nil
+	}
+	return a.Data
+}
+
+func (a *ApplePayMerchantCertificatesApplePayMerchantListResponse) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *ApplePayMerchantCertificatesApplePayMerchantListResponse) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetPagination sets the Pagination field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplePayMerchantCertificatesApplePayMerchantListResponse) SetPagination(pagination *ApplePayMerchantListPagination) {
+	a.Pagination = pagination
+	a.require(applePayMerchantCertificatesApplePayMerchantListResponseFieldPagination)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplePayMerchantCertificatesApplePayMerchantListResponse) SetData(data []*ApplePayMerchantCertificates) {
+	a.Data = data
+	a.require(applePayMerchantCertificatesApplePayMerchantListResponseFieldData)
+}
+
+func (a *ApplePayMerchantCertificatesApplePayMerchantListResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ApplePayMerchantCertificatesApplePayMerchantListResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = ApplePayMerchantCertificatesApplePayMerchantListResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *ApplePayMerchantCertificatesApplePayMerchantListResponse) MarshalJSON() ([]byte, error) {
+	type embed ApplePayMerchantCertificatesApplePayMerchantListResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *ApplePayMerchantCertificatesApplePayMerchantListResponse) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	applePayMerchantListPaginationFieldPageSize = big.NewInt(1 << 0)
+	applePayMerchantListPaginationFieldNext     = big.NewInt(1 << 1)
+)
+
+type ApplePayMerchantListPagination struct {
+	PageSize *int    `json:"page_size,omitempty" url:"page_size,omitempty"`
+	Next     *string `json:"next,omitempty" url:"next,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *ApplePayMerchantListPagination) GetPageSize() *int {
+	if a == nil {
+		return nil
+	}
+	return a.PageSize
+}
+
+func (a *ApplePayMerchantListPagination) GetNext() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Next
+}
+
+func (a *ApplePayMerchantListPagination) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *ApplePayMerchantListPagination) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetPageSize sets the PageSize field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplePayMerchantListPagination) SetPageSize(pageSize *int) {
+	a.PageSize = pageSize
+	a.require(applePayMerchantListPaginationFieldPageSize)
+}
+
+// SetNext sets the Next field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplePayMerchantListPagination) SetNext(next *string) {
+	a.Next = next
+	a.require(applePayMerchantListPaginationFieldNext)
+}
+
+func (a *ApplePayMerchantListPagination) UnmarshalJSON(data []byte) error {
+	type unmarshaler ApplePayMerchantListPagination
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = ApplePayMerchantListPagination(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *ApplePayMerchantListPagination) MarshalJSON() ([]byte, error) {
+	type embed ApplePayMerchantListPagination
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *ApplePayMerchantListPagination) String() string {
 	if a == nil {
 		return "<nil>"
 	}

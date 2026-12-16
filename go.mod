@@ -1,4 +1,4 @@
-module github.com/Basis-Theory/go-sdk/v8
+module github.com/Basis-Theory/go-sdk/v9
 
 go 1.21
 

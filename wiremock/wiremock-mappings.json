@@ -3729,7 +3729,7 @@
       },
       "response": {
         "status": 200,
-        "body": "\"\"",
+        "body": "{\n  \"id\": \"id\",\n  \"tenant_id\": \"tenant_id\",\n  \"merchant_identifier\": \"merchant_identifier\",\n  \"created_by\": \"created_by\",\n  \"created_at\": \"2024-01-15T09:30:00Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3745,6 +3745,46 @@
           }
         }
       }
+    },
+    {
+      "id": "65770fa5-9e89-40ca-b3e2-e1d81e58b089",
+      "name": "list - default",
+      "request": {
+        "urlPathTemplate": "/apple-pay/merchant-registration",
+        "method": "GET",
+        "headers": {
+          "BT-API-KEY": {
+            "matches": ".+"
+          }
+        },
+        "queryParameters": {
+          "start": {
+            "equalTo": "start"
+          },
+          "size": {
+            "equalTo": "1"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"pagination\": {\n    \"page_size\": 1,\n    \"next\": \"next\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"tenant_id\": \"tenant_id\",\n      \"merchant_identifier\": \"merchant_identifier\",\n      \"created_by\": \"created_by\",\n      \"created_at\": \"2024-01-15T09:30:00Z\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "65770fa5-9e89-40ca-b3e2-e1d81e58b089",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
     },
     {
       "id": "d46cc9c0-e7be-4133-b104-5fe445b69ab8",
@@ -3884,7 +3924,7 @@
         }
       },
       "response": {
-        "status": 202,
+        "status": 200,
         "body": "{\n  \"domains\": [\n    {\n      \"domain\": \"domain\",\n      \"status\": \"status\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
@@ -3916,7 +3956,7 @@
       },
       "response": {
         "status": 200,
-        "body": "\"string\"",
+        "body": "{\n  \"key\": \"value\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3994,12 +4034,56 @@
       },
       "response": {
         "status": 200,
-        "body": "\"\"",
+        "body": "{\n  \"id\": \"id\",\n  \"tenant_id\": \"tenant_id\",\n  \"domain\": \"domain\",\n  \"merchant_certificate_expiration_date\": \"2024-01-15T09:30:00Z\",\n  \"merchant_certificate_fingerprint\": \"merchant_certificate_fingerprint\",\n  \"payment_processor_certificate_expiration_date\": \"2024-01-15T09:30:00Z\",\n  \"payment_processor_certificate_fingerprint\": \"payment_processor_certificate_fingerprint\",\n  \"created_by\": \"created_by\",\n  \"created_at\": \"2024-01-15T09:30:00Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "uuid": "227c9985-a01a-44c8-83a1-f8f5c0c867d9",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ae5aabf3-0a2b-4b2a-848d-72529b2a80ed",
+      "name": "list - default",
+      "request": {
+        "urlPathTemplate": "/apple-pay/merchant-registration/{merchantId}/certificates",
+        "method": "GET",
+        "headers": {
+          "BT-API-KEY": {
+            "matches": ".+"
+          }
+        },
+        "pathParameters": {
+          "merchantId": {
+            "equalTo": "merchantId"
+          }
+        },
+        "queryParameters": {
+          "start": {
+            "equalTo": "start"
+          },
+          "size": {
+            "equalTo": "1"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"pagination\": {\n    \"page_size\": 1,\n    \"next\": \"next\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"tenant_id\": \"tenant_id\",\n      \"domain\": \"domain\",\n      \"merchant_certificate_expiration_date\": \"2024-01-15T09:30:00Z\",\n      \"merchant_certificate_fingerprint\": \"merchant_certificate_fingerprint\",\n      \"payment_processor_certificate_expiration_date\": \"2024-01-15T09:30:00Z\",\n      \"payment_processor_certificate_fingerprint\": \"payment_processor_certificate_fingerprint\",\n      \"created_by\": \"created_by\",\n      \"created_at\": \"2024-01-15T09:30:00Z\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ae5aabf3-0a2b-4b2a-848d-72529b2a80ed",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -4138,7 +4222,7 @@
       },
       "response": {
         "status": 200,
-        "body": "\"\"",
+        "body": "{\n  \"id\": \"id\",\n  \"tenant_id\": \"tenant_id\",\n  \"merchant_identifier\": \"merchant_identifier\",\n  \"created_by\": \"created_by\",\n  \"created_at\": \"2024-01-15T09:30:00Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4247,7 +4331,7 @@
       },
       "response": {
         "status": 200,
-        "body": "\"\"",
+        "body": "{\n  \"id\": \"id\",\n  \"tenant_id\": \"tenant_id\",\n  \"merchant_certificate_expiration_date\": \"2024-01-15T09:30:00Z\",\n  \"merchant_certificate_fingerprint\": \"merchant_certificate_fingerprint\",\n  \"created_by\": \"created_by\",\n  \"created_at\": \"2024-01-15T09:30:00Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -5408,6 +5492,6 @@
     }
   ],
   "meta": {
-    "total": 148
+    "total": 150
   }
 }

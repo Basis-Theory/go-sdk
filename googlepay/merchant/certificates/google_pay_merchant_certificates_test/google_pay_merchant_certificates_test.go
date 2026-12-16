@@ -10,9 +10,9 @@ import (
 	os "os"
 	testing "testing"
 
-	client "github.com/Basis-Theory/go-sdk/v8/client"
-	merchant "github.com/Basis-Theory/go-sdk/v8/googlepay/merchant"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	client "github.com/Basis-Theory/go-sdk/v9/client"
+	merchant "github.com/Basis-Theory/go-sdk/v9/googlepay/merchant"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 	require "github.com/stretchr/testify/require"
 )
 
@@ -112,7 +112,7 @@ func TestGooglePayMerchantCertificatesDeleteWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithAPIKey("test-value"),
 	)
-	invocationErr := client.GooglePay.Merchant.Certificates.Delete(
+	_, invocationErr := client.GooglePay.Merchant.Certificates.Delete(
 		context.TODO(),
 		"merchantId",
 		"id",

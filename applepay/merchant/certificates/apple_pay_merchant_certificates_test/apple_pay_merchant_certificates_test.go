@@ -10,9 +10,10 @@ import (
 	os "os"
 	testing "testing"
 
-	merchant "github.com/Basis-Theory/go-sdk/v8/applepay/merchant"
-	client "github.com/Basis-Theory/go-sdk/v8/client"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	merchant "github.com/Basis-Theory/go-sdk/v9/applepay/merchant"
+	client "github.com/Basis-Theory/go-sdk/v9/client"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 	require "github.com/stretchr/testify/require"
 )
 
@@ -112,7 +113,7 @@ func TestApplePayMerchantCertificatesDeleteWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithAPIKey("test-value"),
 	)
-	invocationErr := client.ApplePay.Merchant.Certificates.Delete(
+	_, invocationErr := client.ApplePay.Merchant.Certificates.Delete(
 		context.TODO(),
 		"merchantId",
 		"id",
@@ -123,6 +124,38 @@ func TestApplePayMerchantCertificatesDeleteWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestApplePayMerchantCertificatesDeleteWithWireMock", "DELETE", "/apple-pay/merchant-registration/merchantId/certificates/id", nil, 1)
+}
+
+func TestApplePayMerchantCertificatesListWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-value"),
+	)
+	request := &merchant.CertificatesListRequest{
+		Start: basistheory.String(
+			"start",
+		),
+		Size: basistheory.Int(
+			1,
+		),
+	}
+	_, invocationErr := client.ApplePay.Merchant.Certificates.List(
+		context.TODO(),
+		"merchantId",
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestApplePayMerchantCertificatesListWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestApplePayMerchantCertificatesListWithWireMock", "GET", "/apple-pay/merchant-registration/merchantId/certificates", map[string]interface{}{"start": "start", "size": "1"}, 1)
 }
 
 func TestApplePayMerchantCertificatesCreateWithWireMock(

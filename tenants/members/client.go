@@ -9,11 +9,11 @@ import (
 	os "os"
 	strconv "strconv"
 
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
-	tenants "github.com/Basis-Theory/go-sdk/v8/tenants"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
+	tenants "github.com/Basis-Theory/go-sdk/v9/tenants"
 )
 
 type Client struct {

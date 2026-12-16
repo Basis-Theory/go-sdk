@@ -10,9 +10,9 @@ import (
 	os "os"
 	testing "testing"
 
-	client "github.com/Basis-Theory/go-sdk/v8/client"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
-	tenants "github.com/Basis-Theory/go-sdk/v8/tenants"
+	client "github.com/Basis-Theory/go-sdk/v9/client"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
+	tenants "github.com/Basis-Theory/go-sdk/v9/tenants"
 	require "github.com/stretchr/testify/require"
 )
 

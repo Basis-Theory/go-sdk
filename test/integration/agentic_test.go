@@ -8,13 +8,13 @@ import (
 	"testing"
 	"time"
 
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
-	"github.com/Basis-Theory/go-sdk/v8/agentic"
-	"github.com/Basis-Theory/go-sdk/v8/agentic/agents"
-	"github.com/Basis-Theory/go-sdk/v8/agentic/agents/instructions"
-	"github.com/Basis-Theory/go-sdk/v8/agentic/enrollments"
-	basistheoryclient "github.com/Basis-Theory/go-sdk/v8/client"
-	"github.com/Basis-Theory/go-sdk/v8/option"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	"github.com/Basis-Theory/go-sdk/v9/agentic"
+	"github.com/Basis-Theory/go-sdk/v9/agentic/agents"
+	"github.com/Basis-Theory/go-sdk/v9/agentic/agents/instructions"
+	"github.com/Basis-Theory/go-sdk/v9/agentic/enrollments"
+	basistheoryclient "github.com/Basis-Theory/go-sdk/v9/client"
+	"github.com/Basis-Theory/go-sdk/v9/option"
 	"github.com/google/uuid"
 )
 

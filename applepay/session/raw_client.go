@@ -6,10 +6,10 @@ import (
 	context "context"
 	http "net/http"
 
-	applepay "github.com/Basis-Theory/go-sdk/v8/applepay"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	applepay "github.com/Basis-Theory/go-sdk/v9/applepay"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 )
 
 type RawClient struct {
@@ -36,7 +36,7 @@ func (r *RawClient) Create(
 	ctx context.Context,
 	request *applepay.ApplePaySessionRequest,
 	opts ...option.RequestOption,
-) (*core.Response[string], error) {
+) (*core.Response[map[string]any], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -49,7 +49,7 @@ func (r *RawClient) Create(
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response string
+	var response map[string]any
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -69,7 +69,7 @@ func (r *RawClient) Create(
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[string]{
+	return &core.Response[map[string]any]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,

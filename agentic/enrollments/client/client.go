@@ -7,12 +7,12 @@ import (
 	http "net/http"
 	os "os"
 
-	basistheory "github.com/Basis-Theory/go-sdk/v8"
-	agentic "github.com/Basis-Theory/go-sdk/v8/agentic"
-	verify "github.com/Basis-Theory/go-sdk/v8/agentic/enrollments/verify"
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
-	option "github.com/Basis-Theory/go-sdk/v8/option"
+	basistheory "github.com/Basis-Theory/go-sdk/v9"
+	agentic "github.com/Basis-Theory/go-sdk/v9/agentic"
+	verify "github.com/Basis-Theory/go-sdk/v9/agentic/enrollments/verify"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
+	option "github.com/Basis-Theory/go-sdk/v9/option"
 )
 
 type Client struct {

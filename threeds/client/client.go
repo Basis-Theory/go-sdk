@@ -5,9 +5,9 @@ package client
 import (
 	os "os"
 
-	core "github.com/Basis-Theory/go-sdk/v8/core"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
-	sessions "github.com/Basis-Theory/go-sdk/v8/threeds/sessions"
+	core "github.com/Basis-Theory/go-sdk/v9/core"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
+	sessions "github.com/Basis-Theory/go-sdk/v9/threeds/sessions"
 )
 
 type Client struct {

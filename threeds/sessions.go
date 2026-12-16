@@ -4,8 +4,8 @@ package threeds
 
 import (
 	json "encoding/json"
-	v8 "github.com/Basis-Theory/go-sdk/v8"
-	internal "github.com/Basis-Theory/go-sdk/v8/internal"
+	v9 "github.com/Basis-Theory/go-sdk/v9"
+	internal "github.com/Basis-Theory/go-sdk/v9/internal"
 	big "math/big"
 )
 
@@ -29,9 +29,9 @@ type CreateThreeDsSessionRequest struct {
 	Type                  *string                               `json:"type,omitempty" url:"-"`
 	Device                *string                               `json:"device,omitempty" url:"-"`
 	WebChallengeMode      *string                               `json:"web_challenge_mode,omitempty" url:"-"`
-	DeviceInfo            *v8.ThreeDsDeviceInfo                 `json:"device_info,omitempty" url:"-"`
-	AuthenticationRequest *v8.AuthenticateThreeDsSessionRequest `json:"authentication_request,omitempty" url:"-"`
-	CallbackURLs          *v8.ThreeDsCallbackURLs               `json:"callback_urls,omitempty" url:"-"`
+	DeviceInfo            *v9.ThreeDsDeviceInfo                 `json:"device_info,omitempty" url:"-"`
+	AuthenticationRequest *v9.AuthenticateThreeDsSessionRequest `json:"authentication_request,omitempty" url:"-"`
+	CallbackURLs          *v9.ThreeDsCallbackURLs               `json:"callback_urls,omitempty" url:"-"`
 	Metadata              map[string]*string                    `json:"metadata,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -89,21 +89,21 @@ func (c *CreateThreeDsSessionRequest) SetWebChallengeMode(webChallengeMode *stri
 
 // SetDeviceInfo sets the DeviceInfo field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateThreeDsSessionRequest) SetDeviceInfo(deviceInfo *v8.ThreeDsDeviceInfo) {
+func (c *CreateThreeDsSessionRequest) SetDeviceInfo(deviceInfo *v9.ThreeDsDeviceInfo) {
 	c.DeviceInfo = deviceInfo
 	c.require(createThreeDsSessionRequestFieldDeviceInfo)
 }
 
 // SetAuthenticationRequest sets the AuthenticationRequest field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateThreeDsSessionRequest) SetAuthenticationRequest(authenticationRequest *v8.AuthenticateThreeDsSessionRequest) {
+func (c *CreateThreeDsSessionRequest) SetAuthenticationRequest(authenticationRequest *v9.AuthenticateThreeDsSessionRequest) {
 	c.AuthenticationRequest = authenticationRequest
 	c.require(createThreeDsSessionRequestFieldAuthenticationRequest)
 }
 
 // SetCallbackURLs sets the CallbackURLs field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateThreeDsSessionRequest) SetCallbackURLs(callbackURLs *v8.ThreeDsCallbackURLs) {
+func (c *CreateThreeDsSessionRequest) SetCallbackURLs(callbackURLs *v9.ThreeDsCallbackURLs) {
 	c.CallbackURLs = callbackURLs
 	c.require(createThreeDsSessionRequestFieldCallbackURLs)
 }

@@ -6772,7 +6772,7 @@ client.ApplePay.Merchant.Get(
 </dl>
 </details>
 
-<details><summary><code>client.ApplePay.Merchant.Delete(ID) -> error</code></summary>
+<details><summary><code>client.ApplePay.Merchant.Delete(ID) -> *basistheory.ApplePayMerchant</code></summary>
 <dl>
 <dd>
 
@@ -6805,6 +6805,66 @@ client.ApplePay.Merchant.Delete(
 <dd>
 
 **id:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ApplePay.Merchant.List() -> *basistheory.ApplePayMerchantApplePayMerchantListResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &applepay.MerchantListRequest{
+        Start: basistheory.String(
+            "start",
+        ),
+        Size: basistheory.Int(
+            1,
+        ),
+    }
+client.ApplePay.Merchant.List(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**size:** `*int` 
     
 </dd>
 </dl>
@@ -7030,7 +7090,7 @@ client.ApplePay.Domain.RegisterAll(
 </details>
 
 ## ApplePay Session
-<details><summary><code>client.ApplePay.Session.Create(request) -> string</code></summary>
+<details><summary><code>client.ApplePay.Session.Create(request) -> map[string]any</code></summary>
 <dl>
 <dd>
 
@@ -7153,7 +7213,7 @@ client.ApplePay.Merchant.Certificates.Get(
 </dl>
 </details>
 
-<details><summary><code>client.ApplePay.Merchant.Certificates.Delete(MerchantID, ID) -> error</code></summary>
+<details><summary><code>client.ApplePay.Merchant.Certificates.Delete(MerchantID, ID) -> *basistheory.ApplePayMerchantCertificates</code></summary>
 <dl>
 <dd>
 
@@ -7195,6 +7255,75 @@ client.ApplePay.Merchant.Certificates.Delete(
 <dd>
 
 **id:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ApplePay.Merchant.Certificates.List(MerchantID) -> *basistheory.ApplePayMerchantCertificatesApplePayMerchantListResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &merchant.CertificatesListRequest{
+        Start: basistheory.String(
+            "start",
+        ),
+        Size: basistheory.Int(
+            1,
+        ),
+    }
+client.ApplePay.Merchant.Certificates.List(
+        context.TODO(),
+        "merchantId",
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**merchantID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**size:** `*int` 
     
 </dd>
 </dl>
@@ -7385,7 +7514,7 @@ client.GooglePay.Merchant.Get(
 </dl>
 </details>
 
-<details><summary><code>client.GooglePay.Merchant.Delete(ID) -> error</code></summary>
+<details><summary><code>client.GooglePay.Merchant.Delete(ID) -> *basistheory.GooglePayMerchant</code></summary>
 <dl>
 <dd>
 
@@ -7528,7 +7657,7 @@ client.GooglePay.Merchant.Certificates.Get(
 </dl>
 </details>
 
-<details><summary><code>client.GooglePay.Merchant.Certificates.Delete(MerchantID, ID) -> error</code></summary>
+<details><summary><code>client.GooglePay.Merchant.Certificates.Delete(MerchantID, ID) -> *basistheory.GooglePayMerchantCertificates</code></summary>
 <dl>
 <dd>
 
