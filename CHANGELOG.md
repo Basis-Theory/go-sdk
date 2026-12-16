@@ -1,3 +1,16 @@
+# [9.0.0](https://github.com/Basis-Theory/go-sdk/compare/v8.2.0...v9.0.0) (2026-12-16)
+
+
+* feat(ENG-15070)!: fix Apple Pay and Google Pay response mismatches (#155) ([603308e](https://github.com/Basis-Theory/go-sdk/commit/603308e8fa56759750f6a8d405173d0c53f8b695)), closes [#155](https://github.com/Basis-Theory/go-sdk/issues/155)
+
+
+### BREAKING CHANGES
+
+* the four Apple Pay and Google Pay merchant and certificate Delete methods now return
+the deleted merchant or certificate along with the error, and ApplePay.Session.Create
+no longer returns string.
+The module path moves to github.com/Basis-Theory/go-sdk/v9.
+
 # [8.2.0](https://github.com/Basis-Theory/go-sdk/compare/v8.1.0...v8.2.0) (2026-12-08)
 
 
