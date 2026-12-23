@@ -64,13 +64,57 @@ func TestTokenCrud(t *testing.T) {
 
 func TestIdempotencyHeader(t *testing.T) {
 	client := NewPrivateClient()
-	idempotencyKey := uuid.NewString()
+	key := option.WithIdempotencyKey(StringPtr(uuid.NewString()))
+	card := map[string]interface{}{
+		"number":           "6011000990139424",
+		"expiration_month": 12,
+		"expiration_year":  2030,
+		"cvc":              "123",
+	}
+	request := &basistheory.CreateTokenRequest{
+		Type:             StringPtr("card"),
+		Data:             card,
+		DeduplicateToken: BoolPtr(false),
+	}
 
-	firstTokenId := CreateToken(t, client, "6011000990139424", option.WithIdempotencyKey(StringPtr(idempotencyKey)))
-	secondTokenId := CreateToken(t, client, "4242424242424242", option.WithIdempotencyKey(StringPtr(idempotencyKey)))
+	token, err := client.Tokens.Create(context.TODO(), request, key)
+	if err != nil {
+		t.Fatalf("Failed to create token: %T", err)
+	}
+	if token.GetID() == nil || *token.ID == "" {
+		t.Fatal("Expected a token ID")
+	}
+	tokenId := *token.ID
+	t.Cleanup(func() {
+		CleanupToken(t, client, tokenId)
+	})
 
-	if firstTokenId != secondTokenId {
-		t.Errorf("Expected firstTokenId to be %s but was %s", firstTokenId, secondTokenId)
+	replay, err := client.Tokens.Create(context.TODO(), request, key)
+	if err != nil {
+		t.Fatalf("Failed to replay identical token request: %T", err)
+	}
+	if replay.GetID() == nil || *replay.ID == "" {
+		t.Fatal("Expected a token ID on replay")
+	}
+	if *replay.ID != tokenId {
+		CleanupToken(t, client, *replay.ID)
+		t.Fatal("Expected identical replay to return the original token ID")
+	}
+
+	card["number"] = "4242424242424242"
+	changed, err := client.Tokens.Create(context.TODO(), request, key)
+	if err == nil {
+		if changed.GetID() != nil && *changed.ID != "" && *changed.ID != tokenId {
+			CleanupToken(t, client, *changed.ID)
+		}
+		t.Fatal("Expected the changed token request to be rejected")
+	}
+	var conflict *basistheory.ConflictError
+	if !errors.As(err, &conflict) || conflict.StatusCode != http.StatusConflict {
+		t.Fatalf("Expected HTTP 409 for the changed token request. Got %T", err)
+	}
+	if DerefString(conflict.Body.GetTitle()) != "Idempotency Key Reuse" {
+		t.Fatal("Expected an Idempotency Key Reuse conflict for the changed token request")
 	}
 }
 
