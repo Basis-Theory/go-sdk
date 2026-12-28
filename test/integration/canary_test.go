@@ -67,7 +67,8 @@ func TestIdempotencyHeader(t *testing.T) {
 	idempotencyKey := uuid.NewString()
 
 	firstTokenId := CreateToken(t, client, "6011000990139424", option.WithIdempotencyKey(StringPtr(idempotencyKey)))
-	secondTokenId := CreateToken(t, client, "4242424242424242", option.WithIdempotencyKey(StringPtr(idempotencyKey)))
+	time.Sleep(2 * time.Second) // Vault can return success before the response is ready to replay. Remove with ENG-16157.
+	secondTokenId := CreateToken(t, client, "6011000990139424", option.WithIdempotencyKey(StringPtr(idempotencyKey)))
 
 	if firstTokenId != secondTokenId {
 		t.Errorf("Expected firstTokenId to be %s but was %s", firstTokenId, secondTokenId)

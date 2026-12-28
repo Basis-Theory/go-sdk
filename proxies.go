@@ -11,33 +11,35 @@ import (
 )
 
 var (
-	createProxyRequestFieldName                  = big.NewInt(1 << 0)
-	createProxyRequestFieldDestinationURL        = big.NewInt(1 << 1)
-	createProxyRequestFieldRequestReactorID      = big.NewInt(1 << 2)
-	createProxyRequestFieldResponseReactorID     = big.NewInt(1 << 3)
-	createProxyRequestFieldRequestTransform      = big.NewInt(1 << 4)
-	createProxyRequestFieldResponseTransform     = big.NewInt(1 << 5)
-	createProxyRequestFieldRequestTransforms     = big.NewInt(1 << 6)
-	createProxyRequestFieldResponseTransforms    = big.NewInt(1 << 7)
-	createProxyRequestFieldApplication           = big.NewInt(1 << 8)
-	createProxyRequestFieldConfiguration         = big.NewInt(1 << 9)
-	createProxyRequestFieldRequireAuth           = big.NewInt(1 << 10)
-	createProxyRequestFieldDisableDetokenization = big.NewInt(1 << 11)
+	createProxyRequestFieldName                       = big.NewInt(1 << 0)
+	createProxyRequestFieldDestinationURL             = big.NewInt(1 << 1)
+	createProxyRequestFieldRequestReactorID           = big.NewInt(1 << 2)
+	createProxyRequestFieldResponseReactorID          = big.NewInt(1 << 3)
+	createProxyRequestFieldRequestTransform           = big.NewInt(1 << 4)
+	createProxyRequestFieldResponseTransform          = big.NewInt(1 << 5)
+	createProxyRequestFieldRequestTransforms          = big.NewInt(1 << 6)
+	createProxyRequestFieldResponseTransforms         = big.NewInt(1 << 7)
+	createProxyRequestFieldApplication                = big.NewInt(1 << 8)
+	createProxyRequestFieldConfiguration              = big.NewInt(1 << 9)
+	createProxyRequestFieldRequireAuth                = big.NewInt(1 << 10)
+	createProxyRequestFieldUnauthenticatedIPAllowlist = big.NewInt(1 << 11)
+	createProxyRequestFieldDisableDetokenization      = big.NewInt(1 << 12)
 )
 
 type CreateProxyRequest struct {
-	Name                  string             `json:"name" url:"-"`
-	DestinationURL        string             `json:"destination_url" url:"-"`
-	RequestReactorID      *string            `json:"request_reactor_id,omitempty" url:"-"`
-	ResponseReactorID     *string            `json:"response_reactor_id,omitempty" url:"-"`
-	RequestTransform      *ProxyTransform    `json:"request_transform,omitempty" url:"-"`
-	ResponseTransform     *ProxyTransform    `json:"response_transform,omitempty" url:"-"`
-	RequestTransforms     []*ProxyTransform  `json:"request_transforms,omitempty" url:"-"`
-	ResponseTransforms    []*ProxyTransform  `json:"response_transforms,omitempty" url:"-"`
-	Application           *Application       `json:"application,omitempty" url:"-"`
-	Configuration         map[string]*string `json:"configuration,omitempty" url:"-"`
-	RequireAuth           *bool              `json:"require_auth,omitempty" url:"-"`
-	DisableDetokenization *bool              `json:"disable_detokenization,omitempty" url:"-"`
+	Name                       string              `json:"name" url:"-"`
+	DestinationURL             string              `json:"destination_url" url:"-"`
+	RequestReactorID           *string             `json:"request_reactor_id,omitempty" url:"-"`
+	ResponseReactorID          *string             `json:"response_reactor_id,omitempty" url:"-"`
+	RequestTransform           *ProxyTransform     `json:"request_transform,omitempty" url:"-"`
+	ResponseTransform          *ProxyTransform     `json:"response_transform,omitempty" url:"-"`
+	RequestTransforms          []*ProxyTransform   `json:"request_transforms,omitempty" url:"-"`
+	ResponseTransforms         []*ProxyTransform   `json:"response_transforms,omitempty" url:"-"`
+	Application                *Application        `json:"application,omitempty" url:"-"`
+	Configuration              map[string]*string  `json:"configuration,omitempty" url:"-"`
+	RequireAuth                *bool               `json:"require_auth,omitempty" url:"-"`
+	UnauthenticatedIPAllowlist []*IPAllowlistEntry `json:"unauthenticated_ip_allowlist,omitempty" url:"-"`
+	DisableDetokenization      *bool               `json:"disable_detokenization,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -125,6 +127,13 @@ func (c *CreateProxyRequest) SetConfiguration(configuration map[string]*string) 
 func (c *CreateProxyRequest) SetRequireAuth(requireAuth *bool) {
 	c.RequireAuth = requireAuth
 	c.require(createProxyRequestFieldRequireAuth)
+}
+
+// SetUnauthenticatedIPAllowlist sets the UnauthenticatedIPAllowlist field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateProxyRequest) SetUnauthenticatedIPAllowlist(unauthenticatedIPAllowlist []*IPAllowlistEntry) {
+	c.UnauthenticatedIPAllowlist = unauthenticatedIPAllowlist
+	c.require(createProxyRequestFieldUnauthenticatedIPAllowlist)
 }
 
 // SetDisableDetokenization sets the DisableDetokenization field and marks it as non-optional;
@@ -217,29 +226,31 @@ func (p *ProxiesListRequest) SetSize(size *int) {
 }
 
 var (
-	patchProxyRequestFieldName                  = big.NewInt(1 << 0)
-	patchProxyRequestFieldDestinationURL        = big.NewInt(1 << 1)
-	patchProxyRequestFieldRequestTransform      = big.NewInt(1 << 2)
-	patchProxyRequestFieldResponseTransform     = big.NewInt(1 << 3)
-	patchProxyRequestFieldRequestTransforms     = big.NewInt(1 << 4)
-	patchProxyRequestFieldResponseTransforms    = big.NewInt(1 << 5)
-	patchProxyRequestFieldApplication           = big.NewInt(1 << 6)
-	patchProxyRequestFieldConfiguration         = big.NewInt(1 << 7)
-	patchProxyRequestFieldRequireAuth           = big.NewInt(1 << 8)
-	patchProxyRequestFieldDisableDetokenization = big.NewInt(1 << 9)
+	patchProxyRequestFieldName                       = big.NewInt(1 << 0)
+	patchProxyRequestFieldDestinationURL             = big.NewInt(1 << 1)
+	patchProxyRequestFieldRequestTransform           = big.NewInt(1 << 2)
+	patchProxyRequestFieldResponseTransform          = big.NewInt(1 << 3)
+	patchProxyRequestFieldRequestTransforms          = big.NewInt(1 << 4)
+	patchProxyRequestFieldResponseTransforms         = big.NewInt(1 << 5)
+	patchProxyRequestFieldApplication                = big.NewInt(1 << 6)
+	patchProxyRequestFieldConfiguration              = big.NewInt(1 << 7)
+	patchProxyRequestFieldRequireAuth                = big.NewInt(1 << 8)
+	patchProxyRequestFieldUnauthenticatedIPAllowlist = big.NewInt(1 << 9)
+	patchProxyRequestFieldDisableDetokenization      = big.NewInt(1 << 10)
 )
 
 type PatchProxyRequest struct {
-	Name                  *string            `json:"name,omitempty" url:"-"`
-	DestinationURL        *string            `json:"destination_url,omitempty" url:"-"`
-	RequestTransform      *ProxyTransform    `json:"request_transform,omitempty" url:"-"`
-	ResponseTransform     *ProxyTransform    `json:"response_transform,omitempty" url:"-"`
-	RequestTransforms     []*ProxyTransform  `json:"request_transforms,omitempty" url:"-"`
-	ResponseTransforms    []*ProxyTransform  `json:"response_transforms,omitempty" url:"-"`
-	Application           *Application       `json:"application,omitempty" url:"-"`
-	Configuration         map[string]*string `json:"configuration,omitempty" url:"-"`
-	RequireAuth           *bool              `json:"require_auth,omitempty" url:"-"`
-	DisableDetokenization *bool              `json:"disable_detokenization,omitempty" url:"-"`
+	Name                       *string             `json:"name,omitempty" url:"-"`
+	DestinationURL             *string             `json:"destination_url,omitempty" url:"-"`
+	RequestTransform           *ProxyTransform     `json:"request_transform,omitempty" url:"-"`
+	ResponseTransform          *ProxyTransform     `json:"response_transform,omitempty" url:"-"`
+	RequestTransforms          []*ProxyTransform   `json:"request_transforms,omitempty" url:"-"`
+	ResponseTransforms         []*ProxyTransform   `json:"response_transforms,omitempty" url:"-"`
+	Application                *Application        `json:"application,omitempty" url:"-"`
+	Configuration              map[string]*string  `json:"configuration,omitempty" url:"-"`
+	RequireAuth                *bool               `json:"require_auth,omitempty" url:"-"`
+	UnauthenticatedIPAllowlist []*IPAllowlistEntry `json:"unauthenticated_ip_allowlist,omitempty" url:"-"`
+	DisableDetokenization      *bool               `json:"disable_detokenization,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -313,6 +324,13 @@ func (p *PatchProxyRequest) SetConfiguration(configuration map[string]*string) {
 func (p *PatchProxyRequest) SetRequireAuth(requireAuth *bool) {
 	p.RequireAuth = requireAuth
 	p.require(patchProxyRequestFieldRequireAuth)
+}
+
+// SetUnauthenticatedIPAllowlist sets the UnauthenticatedIPAllowlist field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PatchProxyRequest) SetUnauthenticatedIPAllowlist(unauthenticatedIPAllowlist []*IPAllowlistEntry) {
+	p.UnauthenticatedIPAllowlist = unauthenticatedIPAllowlist
+	p.require(patchProxyRequestFieldUnauthenticatedIPAllowlist)
 }
 
 // SetDisableDetokenization sets the DisableDetokenization field and marks it as non-optional;
@@ -538,57 +556,59 @@ func (p *PendingProxy) String() string {
 }
 
 var (
-	proxyFieldID                    = big.NewInt(1 << 0)
-	proxyFieldKey                   = big.NewInt(1 << 1)
-	proxyFieldTenantID              = big.NewInt(1 << 2)
-	proxyFieldName                  = big.NewInt(1 << 3)
-	proxyFieldDestinationURL        = big.NewInt(1 << 4)
-	proxyFieldState                 = big.NewInt(1 << 5)
-	proxyFieldRequestReactorID      = big.NewInt(1 << 6)
-	proxyFieldResponseReactorID     = big.NewInt(1 << 7)
-	proxyFieldRequireAuth           = big.NewInt(1 << 8)
-	proxyFieldRequestTransform      = big.NewInt(1 << 9)
-	proxyFieldResponseTransform     = big.NewInt(1 << 10)
-	proxyFieldRequestTransforms     = big.NewInt(1 << 11)
-	proxyFieldResponseTransforms    = big.NewInt(1 << 12)
-	proxyFieldApplicationID         = big.NewInt(1 << 13)
-	proxyFieldConfiguration         = big.NewInt(1 << 14)
-	proxyFieldProxyHost             = big.NewInt(1 << 15)
-	proxyFieldTimeout               = big.NewInt(1 << 16)
-	proxyFieldDisableDetokenization = big.NewInt(1 << 17)
-	proxyFieldClientCertificate     = big.NewInt(1 << 18)
-	proxyFieldRequested             = big.NewInt(1 << 19)
-	proxyFieldCreatedBy             = big.NewInt(1 << 20)
-	proxyFieldCreatedAt             = big.NewInt(1 << 21)
-	proxyFieldModifiedBy            = big.NewInt(1 << 22)
-	proxyFieldModifiedAt            = big.NewInt(1 << 23)
+	proxyFieldID                         = big.NewInt(1 << 0)
+	proxyFieldKey                        = big.NewInt(1 << 1)
+	proxyFieldTenantID                   = big.NewInt(1 << 2)
+	proxyFieldName                       = big.NewInt(1 << 3)
+	proxyFieldDestinationURL             = big.NewInt(1 << 4)
+	proxyFieldState                      = big.NewInt(1 << 5)
+	proxyFieldRequestReactorID           = big.NewInt(1 << 6)
+	proxyFieldResponseReactorID          = big.NewInt(1 << 7)
+	proxyFieldRequireAuth                = big.NewInt(1 << 8)
+	proxyFieldUnauthenticatedIPAllowlist = big.NewInt(1 << 9)
+	proxyFieldRequestTransform           = big.NewInt(1 << 10)
+	proxyFieldResponseTransform          = big.NewInt(1 << 11)
+	proxyFieldRequestTransforms          = big.NewInt(1 << 12)
+	proxyFieldResponseTransforms         = big.NewInt(1 << 13)
+	proxyFieldApplicationID              = big.NewInt(1 << 14)
+	proxyFieldConfiguration              = big.NewInt(1 << 15)
+	proxyFieldProxyHost                  = big.NewInt(1 << 16)
+	proxyFieldTimeout                    = big.NewInt(1 << 17)
+	proxyFieldDisableDetokenization      = big.NewInt(1 << 18)
+	proxyFieldClientCertificate          = big.NewInt(1 << 19)
+	proxyFieldRequested                  = big.NewInt(1 << 20)
+	proxyFieldCreatedBy                  = big.NewInt(1 << 21)
+	proxyFieldCreatedAt                  = big.NewInt(1 << 22)
+	proxyFieldModifiedBy                 = big.NewInt(1 << 23)
+	proxyFieldModifiedAt                 = big.NewInt(1 << 24)
 )
 
 type Proxy struct {
-	ID                    *string            `json:"id,omitempty" url:"id,omitempty"`
-	Key                   *string            `json:"key,omitempty" url:"key,omitempty"`
-	TenantID              *string            `json:"tenant_id,omitempty" url:"tenant_id,omitempty"`
-	Name                  *string            `json:"name,omitempty" url:"name,omitempty"`
-	DestinationURL        *string            `json:"destination_url,omitempty" url:"destination_url,omitempty"`
-	State                 *string            `json:"state,omitempty" url:"state,omitempty"`
-	RequestReactorID      *string            `json:"request_reactor_id,omitempty" url:"request_reactor_id,omitempty"`
-	ResponseReactorID     *string            `json:"response_reactor_id,omitempty" url:"response_reactor_id,omitempty"`
-	RequireAuth           *bool              `json:"require_auth,omitempty" url:"require_auth,omitempty"`
-	RequestTransform      *ProxyTransform    `json:"request_transform,omitempty" url:"request_transform,omitempty"`
-	ResponseTransform     *ProxyTransform    `json:"response_transform,omitempty" url:"response_transform,omitempty"`
-	RequestTransforms     []*ProxyTransform  `json:"request_transforms,omitempty" url:"request_transforms,omitempty"`
-	ResponseTransforms    []*ProxyTransform  `json:"response_transforms,omitempty" url:"response_transforms,omitempty"`
-	ApplicationID         *string            `json:"application_id,omitempty" url:"application_id,omitempty"`
-	Configuration         map[string]*string `json:"configuration,omitempty" url:"configuration,omitempty"`
-	ProxyHost             *string            `json:"proxy_host,omitempty" url:"proxy_host,omitempty"`
-	Timeout               *int               `json:"timeout,omitempty" url:"timeout,omitempty"`
-	DisableDetokenization *bool              `json:"disable_detokenization,omitempty" url:"disable_detokenization,omitempty"`
-	ClientCertificate     *string            `json:"client_certificate,omitempty" url:"client_certificate,omitempty"`
-	Requested             *RequestedProxy    `json:"requested,omitempty" url:"requested,omitempty"`
-	CreatedBy             *string            `json:"created_by,omitempty" url:"created_by,omitempty"`
-	CreatedAt             *time.Time         `json:"created_at,omitempty" url:"created_at,omitempty"`
-	ModifiedBy            *string            `json:"modified_by,omitempty" url:"modified_by,omitempty"`
-	ModifiedAt            *time.Time         `json:"modified_at,omitempty" url:"modified_at,omitempty"`
+	ID                         *string             `json:"id,omitempty" url:"id,omitempty"`
+	Key                        *string             `json:"key,omitempty" url:"key,omitempty"`
+	TenantID                   *string             `json:"tenant_id,omitempty" url:"tenant_id,omitempty"`
+	Name                       *string             `json:"name,omitempty" url:"name,omitempty"`
+	DestinationURL             *string             `json:"destination_url,omitempty" url:"destination_url,omitempty"`
+	State                      *string             `json:"state,omitempty" url:"state,omitempty"`
+	RequestReactorID           *string             `json:"request_reactor_id,omitempty" url:"request_reactor_id,omitempty"`
+	ResponseReactorID          *string             `json:"response_reactor_id,omitempty" url:"response_reactor_id,omitempty"`
+	RequireAuth                *bool               `json:"require_auth,omitempty" url:"require_auth,omitempty"`
+	UnauthenticatedIPAllowlist []*IPAllowlistEntry `json:"unauthenticated_ip_allowlist,omitempty" url:"unauthenticated_ip_allowlist,omitempty"`
+	RequestTransform           *ProxyTransform     `json:"request_transform,omitempty" url:"request_transform,omitempty"`
+	ResponseTransform          *ProxyTransform     `json:"response_transform,omitempty" url:"response_transform,omitempty"`
+	RequestTransforms          []*ProxyTransform   `json:"request_transforms,omitempty" url:"request_transforms,omitempty"`
+	ResponseTransforms         []*ProxyTransform   `json:"response_transforms,omitempty" url:"response_transforms,omitempty"`
+	ApplicationID              *string             `json:"application_id,omitempty" url:"application_id,omitempty"`
+	Configuration              map[string]*string  `json:"configuration,omitempty" url:"configuration,omitempty"`
+	ProxyHost                  *string             `json:"proxy_host,omitempty" url:"proxy_host,omitempty"`
+	Timeout                    *int                `json:"timeout,omitempty" url:"timeout,omitempty"`
+	DisableDetokenization      *bool               `json:"disable_detokenization,omitempty" url:"disable_detokenization,omitempty"`
+	ClientCertificate          *string             `json:"client_certificate,omitempty" url:"client_certificate,omitempty"`
+	Requested                  *RequestedProxy     `json:"requested,omitempty" url:"requested,omitempty"`
+	CreatedBy                  *string             `json:"created_by,omitempty" url:"created_by,omitempty"`
+	CreatedAt                  *time.Time          `json:"created_at,omitempty" url:"created_at,omitempty"`
+	ModifiedBy                 *string             `json:"modified_by,omitempty" url:"modified_by,omitempty"`
+	ModifiedAt                 *time.Time          `json:"modified_at,omitempty" url:"modified_at,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -658,6 +678,13 @@ func (p *Proxy) GetRequireAuth() *bool {
 		return nil
 	}
 	return p.RequireAuth
+}
+
+func (p *Proxy) GetUnauthenticatedIPAllowlist() []*IPAllowlistEntry {
+	if p == nil {
+		return nil
+	}
+	return p.UnauthenticatedIPAllowlist
 }
 
 func (p *Proxy) GetRequestTransform() *ProxyTransform {
@@ -840,6 +867,13 @@ func (p *Proxy) SetResponseReactorID(responseReactorID *string) {
 func (p *Proxy) SetRequireAuth(requireAuth *bool) {
 	p.RequireAuth = requireAuth
 	p.require(proxyFieldRequireAuth)
+}
+
+// SetUnauthenticatedIPAllowlist sets the UnauthenticatedIPAllowlist field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Proxy) SetUnauthenticatedIPAllowlist(unauthenticatedIPAllowlist []*IPAllowlistEntry) {
+	p.UnauthenticatedIPAllowlist = unauthenticatedIPAllowlist
+	p.require(proxyFieldUnauthenticatedIPAllowlist)
 }
 
 // SetRequestTransform sets the RequestTransform field and marks it as non-optional;
@@ -1758,33 +1792,35 @@ func (r *Runtime) String() string {
 }
 
 var (
-	updateProxyRequestFieldName                  = big.NewInt(1 << 0)
-	updateProxyRequestFieldDestinationURL        = big.NewInt(1 << 1)
-	updateProxyRequestFieldRequestReactorID      = big.NewInt(1 << 2)
-	updateProxyRequestFieldResponseReactorID     = big.NewInt(1 << 3)
-	updateProxyRequestFieldRequestTransform      = big.NewInt(1 << 4)
-	updateProxyRequestFieldResponseTransform     = big.NewInt(1 << 5)
-	updateProxyRequestFieldRequestTransforms     = big.NewInt(1 << 6)
-	updateProxyRequestFieldResponseTransforms    = big.NewInt(1 << 7)
-	updateProxyRequestFieldApplication           = big.NewInt(1 << 8)
-	updateProxyRequestFieldConfiguration         = big.NewInt(1 << 9)
-	updateProxyRequestFieldRequireAuth           = big.NewInt(1 << 10)
-	updateProxyRequestFieldDisableDetokenization = big.NewInt(1 << 11)
+	updateProxyRequestFieldName                       = big.NewInt(1 << 0)
+	updateProxyRequestFieldDestinationURL             = big.NewInt(1 << 1)
+	updateProxyRequestFieldRequestReactorID           = big.NewInt(1 << 2)
+	updateProxyRequestFieldResponseReactorID          = big.NewInt(1 << 3)
+	updateProxyRequestFieldRequestTransform           = big.NewInt(1 << 4)
+	updateProxyRequestFieldResponseTransform          = big.NewInt(1 << 5)
+	updateProxyRequestFieldRequestTransforms          = big.NewInt(1 << 6)
+	updateProxyRequestFieldResponseTransforms         = big.NewInt(1 << 7)
+	updateProxyRequestFieldApplication                = big.NewInt(1 << 8)
+	updateProxyRequestFieldConfiguration              = big.NewInt(1 << 9)
+	updateProxyRequestFieldRequireAuth                = big.NewInt(1 << 10)
+	updateProxyRequestFieldUnauthenticatedIPAllowlist = big.NewInt(1 << 11)
+	updateProxyRequestFieldDisableDetokenization      = big.NewInt(1 << 12)
 )
 
 type UpdateProxyRequest struct {
-	Name                  string             `json:"name" url:"-"`
-	DestinationURL        string             `json:"destination_url" url:"-"`
-	RequestReactorID      *string            `json:"request_reactor_id,omitempty" url:"-"`
-	ResponseReactorID     *string            `json:"response_reactor_id,omitempty" url:"-"`
-	RequestTransform      *ProxyTransform    `json:"request_transform,omitempty" url:"-"`
-	ResponseTransform     *ProxyTransform    `json:"response_transform,omitempty" url:"-"`
-	RequestTransforms     []*ProxyTransform  `json:"request_transforms,omitempty" url:"-"`
-	ResponseTransforms    []*ProxyTransform  `json:"response_transforms,omitempty" url:"-"`
-	Application           *Application       `json:"application,omitempty" url:"-"`
-	Configuration         map[string]*string `json:"configuration,omitempty" url:"-"`
-	RequireAuth           *bool              `json:"require_auth,omitempty" url:"-"`
-	DisableDetokenization *bool              `json:"disable_detokenization,omitempty" url:"-"`
+	Name                       string              `json:"name" url:"-"`
+	DestinationURL             string              `json:"destination_url" url:"-"`
+	RequestReactorID           *string             `json:"request_reactor_id,omitempty" url:"-"`
+	ResponseReactorID          *string             `json:"response_reactor_id,omitempty" url:"-"`
+	RequestTransform           *ProxyTransform     `json:"request_transform,omitempty" url:"-"`
+	ResponseTransform          *ProxyTransform     `json:"response_transform,omitempty" url:"-"`
+	RequestTransforms          []*ProxyTransform   `json:"request_transforms,omitempty" url:"-"`
+	ResponseTransforms         []*ProxyTransform   `json:"response_transforms,omitempty" url:"-"`
+	Application                *Application        `json:"application,omitempty" url:"-"`
+	Configuration              map[string]*string  `json:"configuration,omitempty" url:"-"`
+	RequireAuth                *bool               `json:"require_auth,omitempty" url:"-"`
+	UnauthenticatedIPAllowlist []*IPAllowlistEntry `json:"unauthenticated_ip_allowlist,omitempty" url:"-"`
+	DisableDetokenization      *bool               `json:"disable_detokenization,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1872,6 +1908,13 @@ func (u *UpdateProxyRequest) SetConfiguration(configuration map[string]*string) 
 func (u *UpdateProxyRequest) SetRequireAuth(requireAuth *bool) {
 	u.RequireAuth = requireAuth
 	u.require(updateProxyRequestFieldRequireAuth)
+}
+
+// SetUnauthenticatedIPAllowlist sets the UnauthenticatedIPAllowlist field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateProxyRequest) SetUnauthenticatedIPAllowlist(unauthenticatedIPAllowlist []*IPAllowlistEntry) {
+	u.UnauthenticatedIPAllowlist = unauthenticatedIPAllowlist
+	u.require(updateProxyRequestFieldUnauthenticatedIPAllowlist)
 }
 
 // SetDisableDetokenization sets the DisableDetokenization field and marks it as non-optional;

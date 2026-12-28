@@ -2657,21 +2657,23 @@ var (
 	applicationFieldModifiedAt  = big.NewInt(1 << 9)
 	applicationFieldPermissions = big.NewInt(1 << 10)
 	applicationFieldRules       = big.NewInt(1 << 11)
+	applicationFieldIPAllowlist = big.NewInt(1 << 12)
 )
 
 type Application struct {
-	ID          *string           `json:"id,omitempty" url:"id,omitempty"`
-	TenantID    *string           `json:"tenant_id,omitempty" url:"tenant_id,omitempty"`
-	Name        *string           `json:"name,omitempty" url:"name,omitempty"`
-	Key         *string           `json:"key,omitempty" url:"key,omitempty"`
-	Keys        []*ApplicationKey `json:"keys,omitempty" url:"keys,omitempty"`
-	Type        *string           `json:"type,omitempty" url:"type,omitempty"`
-	CreatedBy   *string           `json:"created_by,omitempty" url:"created_by,omitempty"`
-	CreatedAt   *time.Time        `json:"created_at,omitempty" url:"created_at,omitempty"`
-	ModifiedBy  *string           `json:"modified_by,omitempty" url:"modified_by,omitempty"`
-	ModifiedAt  *time.Time        `json:"modified_at,omitempty" url:"modified_at,omitempty"`
-	Permissions []string          `json:"permissions,omitempty" url:"permissions,omitempty"`
-	Rules       []*AccessRule     `json:"rules,omitempty" url:"rules,omitempty"`
+	ID          *string             `json:"id,omitempty" url:"id,omitempty"`
+	TenantID    *string             `json:"tenant_id,omitempty" url:"tenant_id,omitempty"`
+	Name        *string             `json:"name,omitempty" url:"name,omitempty"`
+	Key         *string             `json:"key,omitempty" url:"key,omitempty"`
+	Keys        []*ApplicationKey   `json:"keys,omitempty" url:"keys,omitempty"`
+	Type        *string             `json:"type,omitempty" url:"type,omitempty"`
+	CreatedBy   *string             `json:"created_by,omitempty" url:"created_by,omitempty"`
+	CreatedAt   *time.Time          `json:"created_at,omitempty" url:"created_at,omitempty"`
+	ModifiedBy  *string             `json:"modified_by,omitempty" url:"modified_by,omitempty"`
+	ModifiedAt  *time.Time          `json:"modified_at,omitempty" url:"modified_at,omitempty"`
+	Permissions []string            `json:"permissions,omitempty" url:"permissions,omitempty"`
+	Rules       []*AccessRule       `json:"rules,omitempty" url:"rules,omitempty"`
+	IPAllowlist []*IPAllowlistEntry `json:"ip_allowlist,omitempty" url:"ip_allowlist,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -2762,6 +2764,13 @@ func (a *Application) GetRules() []*AccessRule {
 		return nil
 	}
 	return a.Rules
+}
+
+func (a *Application) GetIPAllowlist() []*IPAllowlistEntry {
+	if a == nil {
+		return nil
+	}
+	return a.IPAllowlist
 }
 
 func (a *Application) GetExtraProperties() map[string]interface{} {
@@ -2860,6 +2869,13 @@ func (a *Application) SetPermissions(permissions []string) {
 func (a *Application) SetRules(rules []*AccessRule) {
 	a.Rules = rules
 	a.require(applicationFieldRules)
+}
+
+// SetIPAllowlist sets the IPAllowlist field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Application) SetIPAllowlist(ipAllowlist []*IPAllowlistEntry) {
+	a.IPAllowlist = ipAllowlist
+	a.require(applicationFieldIPAllowlist)
 }
 
 func (a *Application) UnmarshalJSON(data []byte) error {
@@ -11568,6 +11584,106 @@ func NewInstructionTypeFromString(s string) (InstructionType, error) {
 
 func (i InstructionType) Ptr() *InstructionType {
 	return &i
+}
+
+var (
+	iPAllowlistEntryFieldCidr        = big.NewInt(1 << 0)
+	iPAllowlistEntryFieldDescription = big.NewInt(1 << 1)
+)
+
+type IPAllowlistEntry struct {
+	Cidr        string  `json:"cidr" url:"cidr"`
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *IPAllowlistEntry) GetCidr() string {
+	if i == nil {
+		return ""
+	}
+	return i.Cidr
+}
+
+func (i *IPAllowlistEntry) GetDescription() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Description
+}
+
+func (i *IPAllowlistEntry) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *IPAllowlistEntry) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetCidr sets the Cidr field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IPAllowlistEntry) SetCidr(cidr string) {
+	i.Cidr = cidr
+	i.require(iPAllowlistEntryFieldCidr)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IPAllowlistEntry) SetDescription(description *string) {
+	i.Description = description
+	i.require(iPAllowlistEntryFieldDescription)
+}
+
+func (i *IPAllowlistEntry) UnmarshalJSON(data []byte) error {
+	type unmarshaler IPAllowlistEntry
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = IPAllowlistEntry(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *IPAllowlistEntry) MarshalJSON() ([]byte, error) {
+	type embed IPAllowlistEntry
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *IPAllowlistEntry) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
 }
 
 var (
