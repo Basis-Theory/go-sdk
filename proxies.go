@@ -39,7 +39,8 @@ type CreateProxyRequest struct {
 	Configuration              map[string]*string  `json:"configuration,omitempty" url:"-"`
 	RequireAuth                *bool               `json:"require_auth,omitempty" url:"-"`
 	UnauthenticatedIPAllowlist []*IPAllowlistEntry `json:"unauthenticated_ip_allowlist,omitempty" url:"-"`
-	DisableDetokenization      *bool               `json:"disable_detokenization,omitempty" url:"-"`
+	// When true, expressions in the request body and request headers are forwarded as literal text. When omitted, defaults to true if require_auth is false, and to false otherwise.
+	DisableDetokenization *bool `json:"disable_detokenization,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -250,7 +251,8 @@ type PatchProxyRequest struct {
 	Configuration              map[string]*string  `json:"configuration,omitempty" url:"-"`
 	RequireAuth                *bool               `json:"require_auth,omitempty" url:"-"`
 	UnauthenticatedIPAllowlist []*IPAllowlistEntry `json:"unauthenticated_ip_allowlist,omitempty" url:"-"`
-	DisableDetokenization      *bool               `json:"disable_detokenization,omitempty" url:"-"`
+	// When true, expressions in the request body and request headers are forwarded as literal text. When omitted, a Proxy that changes to require_auth false gets true; otherwise the current value is kept.
+	DisableDetokenization *bool `json:"disable_detokenization,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -602,13 +604,14 @@ type Proxy struct {
 	Configuration              map[string]*string  `json:"configuration,omitempty" url:"configuration,omitempty"`
 	ProxyHost                  *string             `json:"proxy_host,omitempty" url:"proxy_host,omitempty"`
 	Timeout                    *int                `json:"timeout,omitempty" url:"timeout,omitempty"`
-	DisableDetokenization      *bool               `json:"disable_detokenization,omitempty" url:"disable_detokenization,omitempty"`
-	ClientCertificate          *string             `json:"client_certificate,omitempty" url:"client_certificate,omitempty"`
-	Requested                  *RequestedProxy     `json:"requested,omitempty" url:"requested,omitempty"`
-	CreatedBy                  *string             `json:"created_by,omitempty" url:"created_by,omitempty"`
-	CreatedAt                  *time.Time          `json:"created_at,omitempty" url:"created_at,omitempty"`
-	ModifiedBy                 *string             `json:"modified_by,omitempty" url:"modified_by,omitempty"`
-	ModifiedAt                 *time.Time          `json:"modified_at,omitempty" url:"modified_at,omitempty"`
+	// When true, expressions in the request body and request headers are forwarded as literal text.
+	DisableDetokenization *bool           `json:"disable_detokenization,omitempty" url:"disable_detokenization,omitempty"`
+	ClientCertificate     *string         `json:"client_certificate,omitempty" url:"client_certificate,omitempty"`
+	Requested             *RequestedProxy `json:"requested,omitempty" url:"requested,omitempty"`
+	CreatedBy             *string         `json:"created_by,omitempty" url:"created_by,omitempty"`
+	CreatedAt             *time.Time      `json:"created_at,omitempty" url:"created_at,omitempty"`
+	ModifiedBy            *string         `json:"modified_by,omitempty" url:"modified_by,omitempty"`
+	ModifiedAt            *time.Time      `json:"modified_at,omitempty" url:"modified_at,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1820,7 +1823,8 @@ type UpdateProxyRequest struct {
 	Configuration              map[string]*string  `json:"configuration,omitempty" url:"-"`
 	RequireAuth                *bool               `json:"require_auth,omitempty" url:"-"`
 	UnauthenticatedIPAllowlist []*IPAllowlistEntry `json:"unauthenticated_ip_allowlist,omitempty" url:"-"`
-	DisableDetokenization      *bool               `json:"disable_detokenization,omitempty" url:"-"`
+	// When true, expressions in the request body and request headers are forwarded as literal text. When omitted, a Proxy that changes to require_auth false gets true, a Proxy that already has require_auth false keeps its current value, and any other Proxy gets false.
+	DisableDetokenization *bool `json:"disable_detokenization,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`

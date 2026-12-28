@@ -6,7 +6,7 @@
     "packageName": "basistheory",
     "union": "v1"
   },
-  "originGitCommit": "c4e7dde43cffd4b02dbefb0f0413a08bcaf58227",
+  "originGitCommit": "39bacb25dc7c44cabc53b7c6d7797e929282d31c",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "requestedVersion": "9.0.0",
