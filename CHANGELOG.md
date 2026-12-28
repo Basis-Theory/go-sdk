@@ -1,3 +1,10 @@
+# [9.1.0](https://github.com/Basis-Theory/go-sdk/compare/v9.0.0...v9.1.0) (2026-12-28)
+
+
+### Features
+
+* **ENG-15434:** add IP allowlists for Proxies and Applications in Go SDK ([#160](https://github.com/Basis-Theory/go-sdk/issues/160)) ([baa0756](https://github.com/Basis-Theory/go-sdk/commit/baa0756f5b3b0cc2780fb6126d131258f5c2a604))
+
 # [9.0.0](https://github.com/Basis-Theory/go-sdk/compare/v8.2.0...v9.0.0) (2026-12-16)
 
 
