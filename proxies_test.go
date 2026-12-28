@@ -99,6 +99,14 @@ func TestSettersCreateProxyRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetUnauthenticatedIPAllowlist", func(t *testing.T) {
+		obj := &CreateProxyRequest{}
+		var fernTestValueUnauthenticatedIPAllowlist []*IPAllowlistEntry
+		obj.SetUnauthenticatedIPAllowlist(fernTestValueUnauthenticatedIPAllowlist)
+		assert.Equal(t, fernTestValueUnauthenticatedIPAllowlist, obj.UnauthenticatedIPAllowlist)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDisableDetokenization", func(t *testing.T) {
 		obj := &CreateProxyRequest{}
 		var fernTestValueDisableDetokenization *bool
@@ -451,6 +459,37 @@ func TestSettersMarkExplicitCreateProxyRequest(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetUnauthenticatedIPAllowlist_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateProxyRequest{}
+		var fernTestValueUnauthenticatedIPAllowlist []*IPAllowlistEntry
+
+		// Act
+		obj.SetUnauthenticatedIPAllowlist(fernTestValueUnauthenticatedIPAllowlist)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetDisableDetokenization_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -758,6 +797,14 @@ func TestSettersPatchProxyRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetUnauthenticatedIPAllowlist", func(t *testing.T) {
+		obj := &PatchProxyRequest{}
+		var fernTestValueUnauthenticatedIPAllowlist []*IPAllowlistEntry
+		obj.SetUnauthenticatedIPAllowlist(fernTestValueUnauthenticatedIPAllowlist)
+		assert.Equal(t, fernTestValueUnauthenticatedIPAllowlist, obj.UnauthenticatedIPAllowlist)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDisableDetokenization", func(t *testing.T) {
 		obj := &PatchProxyRequest{}
 		var fernTestValueDisableDetokenization *bool
@@ -1025,6 +1072,37 @@ func TestSettersMarkExplicitPatchProxyRequest(t *testing.T) {
 
 		// Act
 		obj.SetRequireAuth(fernTestValueRequireAuth)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUnauthenticatedIPAllowlist_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PatchProxyRequest{}
+		var fernTestValueUnauthenticatedIPAllowlist []*IPAllowlistEntry
+
+		// Act
+		obj.SetUnauthenticatedIPAllowlist(fernTestValueUnauthenticatedIPAllowlist)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1568,6 +1646,14 @@ func TestSettersProxy(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetUnauthenticatedIPAllowlist", func(t *testing.T) {
+		obj := &Proxy{}
+		var fernTestValueUnauthenticatedIPAllowlist []*IPAllowlistEntry
+		obj.SetUnauthenticatedIPAllowlist(fernTestValueUnauthenticatedIPAllowlist)
+		assert.Equal(t, fernTestValueUnauthenticatedIPAllowlist, obj.UnauthenticatedIPAllowlist)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRequestTransform", func(t *testing.T) {
 		obj := &Proxy{}
 		var fernTestValueRequestTransform *ProxyTransform
@@ -1986,6 +2072,39 @@ func TestGettersProxy(t *testing.T) {
 			}
 		}()
 		_ = obj.GetRequireAuth() // Should return zero value
+	})
+
+	t.Run("GetUnauthenticatedIPAllowlist", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Proxy{}
+		var expected []*IPAllowlistEntry
+		obj.UnauthenticatedIPAllowlist = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetUnauthenticatedIPAllowlist(), "getter should return the property value")
+	})
+
+	t.Run("GetUnauthenticatedIPAllowlist_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Proxy{}
+		obj.UnauthenticatedIPAllowlist = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetUnauthenticatedIPAllowlist(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetUnauthenticatedIPAllowlist_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Proxy
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUnauthenticatedIPAllowlist() // Should return zero value
 	})
 
 	t.Run("GetRequestTransform", func(t *testing.T) {
@@ -2742,6 +2861,37 @@ func TestSettersMarkExplicitProxy(t *testing.T) {
 
 		// Act
 		obj.SetRequireAuth(fernTestValueRequireAuth)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUnauthenticatedIPAllowlist_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Proxy{}
+		var fernTestValueUnauthenticatedIPAllowlist []*IPAllowlistEntry
+
+		// Act
+		obj.SetUnauthenticatedIPAllowlist(fernTestValueUnauthenticatedIPAllowlist)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -5238,6 +5388,14 @@ func TestSettersUpdateProxyRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetUnauthenticatedIPAllowlist", func(t *testing.T) {
+		obj := &UpdateProxyRequest{}
+		var fernTestValueUnauthenticatedIPAllowlist []*IPAllowlistEntry
+		obj.SetUnauthenticatedIPAllowlist(fernTestValueUnauthenticatedIPAllowlist)
+		assert.Equal(t, fernTestValueUnauthenticatedIPAllowlist, obj.UnauthenticatedIPAllowlist)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDisableDetokenization", func(t *testing.T) {
 		obj := &UpdateProxyRequest{}
 		var fernTestValueDisableDetokenization *bool
@@ -5567,6 +5725,37 @@ func TestSettersMarkExplicitUpdateProxyRequest(t *testing.T) {
 
 		// Act
 		obj.SetRequireAuth(fernTestValueRequireAuth)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUnauthenticatedIPAllowlist_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateProxyRequest{}
+		var fernTestValueUnauthenticatedIPAllowlist []*IPAllowlistEntry
+
+		// Act
+		obj.SetUnauthenticatedIPAllowlist(fernTestValueUnauthenticatedIPAllowlist)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

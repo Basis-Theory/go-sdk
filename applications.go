@@ -14,15 +14,17 @@ var (
 	createApplicationRequestFieldType        = big.NewInt(1 << 1)
 	createApplicationRequestFieldPermissions = big.NewInt(1 << 2)
 	createApplicationRequestFieldRules       = big.NewInt(1 << 3)
-	createApplicationRequestFieldCreateKey   = big.NewInt(1 << 4)
+	createApplicationRequestFieldIPAllowlist = big.NewInt(1 << 4)
+	createApplicationRequestFieldCreateKey   = big.NewInt(1 << 5)
 )
 
 type CreateApplicationRequest struct {
-	Name        string        `json:"name" url:"-"`
-	Type        string        `json:"type" url:"-"`
-	Permissions []string      `json:"permissions,omitempty" url:"-"`
-	Rules       []*AccessRule `json:"rules,omitempty" url:"-"`
-	CreateKey   *bool         `json:"create_key,omitempty" url:"-"`
+	Name        string              `json:"name" url:"-"`
+	Type        string              `json:"type" url:"-"`
+	Permissions []string            `json:"permissions,omitempty" url:"-"`
+	Rules       []*AccessRule       `json:"rules,omitempty" url:"-"`
+	IPAllowlist []*IPAllowlistEntry `json:"ip_allowlist,omitempty" url:"-"`
+	CreateKey   *bool               `json:"create_key,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -61,6 +63,13 @@ func (c *CreateApplicationRequest) SetPermissions(permissions []string) {
 func (c *CreateApplicationRequest) SetRules(rules []*AccessRule) {
 	c.Rules = rules
 	c.require(createApplicationRequestFieldRules)
+}
+
+// SetIPAllowlist sets the IPAllowlist field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateApplicationRequest) SetIPAllowlist(ipAllowlist []*IPAllowlistEntry) {
+	c.IPAllowlist = ipAllowlist
+	c.require(createApplicationRequestFieldIPAllowlist)
 }
 
 // SetCreateKey sets the CreateKey field and marks it as non-optional;
@@ -256,12 +265,14 @@ var (
 	updateApplicationRequestFieldName        = big.NewInt(1 << 0)
 	updateApplicationRequestFieldPermissions = big.NewInt(1 << 1)
 	updateApplicationRequestFieldRules       = big.NewInt(1 << 2)
+	updateApplicationRequestFieldIPAllowlist = big.NewInt(1 << 3)
 )
 
 type UpdateApplicationRequest struct {
-	Name        string        `json:"name" url:"-"`
-	Permissions []string      `json:"permissions,omitempty" url:"-"`
-	Rules       []*AccessRule `json:"rules,omitempty" url:"-"`
+	Name        string              `json:"name" url:"-"`
+	Permissions []string            `json:"permissions,omitempty" url:"-"`
+	Rules       []*AccessRule       `json:"rules,omitempty" url:"-"`
+	IPAllowlist []*IPAllowlistEntry `json:"ip_allowlist,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -293,6 +304,13 @@ func (u *UpdateApplicationRequest) SetPermissions(permissions []string) {
 func (u *UpdateApplicationRequest) SetRules(rules []*AccessRule) {
 	u.Rules = rules
 	u.require(updateApplicationRequestFieldRules)
+}
+
+// SetIPAllowlist sets the IPAllowlist field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateApplicationRequest) SetIPAllowlist(ipAllowlist []*IPAllowlistEntry) {
+	u.IPAllowlist = ipAllowlist
+	u.require(updateApplicationRequestFieldIPAllowlist)
 }
 
 func (u *UpdateApplicationRequest) UnmarshalJSON(data []byte) error {

@@ -165,6 +165,14 @@ client.Applications.Create(
 <dl>
 <dd>
 
+**ipAllowlist:** `[]*basistheory.IPAllowlistEntry` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **createKey:** `*bool` 
     
 </dd>
@@ -282,6 +290,14 @@ client.Applications.Update(
 <dd>
 
 **rules:** `[]*basistheory.AccessRule` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ipAllowlist:** `[]*basistheory.IPAllowlistEntry` 
     
 </dd>
 </dl>
@@ -2614,6 +2630,14 @@ client.Proxies.Create(
 <dl>
 <dd>
 
+**unauthenticatedIPAllowlist:** `[]*basistheory.IPAllowlistEntry` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **disableDetokenization:** `*bool` 
     
 </dd>
@@ -2803,6 +2827,14 @@ client.Proxies.Update(
 <dl>
 <dd>
 
+**unauthenticatedIPAllowlist:** `[]*basistheory.IPAllowlistEntry` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **disableDetokenization:** `*bool` 
     
 </dd>
@@ -2966,6 +2998,14 @@ client.Proxies.Patch(
 <dd>
 
 **requireAuth:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**unauthenticatedIPAllowlist:** `[]*basistheory.IPAllowlistEntry` 
     
 </dd>
 </dl>
