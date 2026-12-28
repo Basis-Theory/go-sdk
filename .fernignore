@@ -4,9 +4,6 @@
 .github/workflows/release.yml
 .github/workflows/security-scan.yml
 
-# Keeps every field when a setter is used on a type with date or constant fields
-internal/explicit_fields.go
-
 test/custom/**/*_test.go
 test/custom/environments_test.go
 test/integration/**/*_test.go

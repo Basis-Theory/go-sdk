@@ -32,19 +32,12 @@ func HandleExplicitFields(marshaler interface{}, explicitFields *big.Int) interf
 	var sourceVal reflect.Value
 	var sourceType reflect.Type
 
-	// Fields declared beside the embedded struct, such as dates in the API's format. Like encoding/json, they win
-	// over the embedded field of the same name.
-	siblings := make(map[string]int)
-
 	// Check if this is an embedded struct pattern
-	if typ.NumField() > 0 && typ.Field(0).Anonymous {
+	if typ.NumField() == 1 && typ.Field(0).Anonymous {
 		// This is likely an embedded struct, get the embedded value
 		embeddedField := val.Field(0)
 		sourceVal = embeddedField
 		sourceType = embeddedField.Type()
-		for i := 1; i < typ.NumField(); i++ {
-			siblings[typ.Field(i).Name] = i
-		}
 	} else {
 		// Regular struct
 		sourceVal = val
@@ -57,8 +50,7 @@ func HandleExplicitFields(marshaler interface{}, explicitFields *big.Int) interf
 	}
 
 	// Create a new struct type with modified tags
-	fields := make([]reflect.StructField, 0, sourceType.NumField()+len(siblings))
-	values := make([]reflect.Value, 0, cap(fields))
+	fields := make([]reflect.StructField, 0, sourceType.NumField())
 
 	for i := 0; i < sourceType.NumField(); i++ {
 		field := sourceType.Field(i)
@@ -66,12 +58,6 @@ func HandleExplicitFields(marshaler interface{}, explicitFields *big.Int) interf
 		// Skip unexported fields and the explicitFields field itself
 		if !field.IsExported() || field.Name == "explicitFields" {
 			continue
-		}
-
-		value := sourceVal.Field(i)
-		if sibling, ok := siblings[field.Name]; ok {
-			field = typ.Field(sibling)
-			value = val.Field(sibling)
 		}
 
 		// Check if this field has been explicitly set
@@ -105,22 +91,25 @@ func HandleExplicitFields(marshaler interface{}, explicitFields *big.Int) interf
 		}
 
 		fields = append(fields, field)
-		values = append(values, value)
-	}
-
-	for i := 1; i <= len(siblings); i++ {
-		if _, replaced := sourceType.FieldByName(typ.Field(i).Name); !replaced {
-			fields = append(fields, typ.Field(i))
-			values = append(values, val.Field(i))
-		}
 	}
 
 	// Create new struct type with modified tags
 	newType := reflect.StructOf(fields)
 	newVal := reflect.New(newType).Elem()
 
-	for i, value := range values {
-		newVal.Field(i).Set(value)
+	// Copy field values from original struct to new struct
+	fieldIndex := 0
+	for i := 0; i < sourceType.NumField(); i++ {
+		originalField := sourceType.Field(i)
+
+		// Skip unexported fields and the explicitFields field itself
+		if !originalField.IsExported() || originalField.Name == "explicitFields" {
+			continue
+		}
+
+		originalValue := sourceVal.Field(i)
+		newVal.Field(fieldIndex).Set(originalValue)
+		fieldIndex++
 	}
 
 	return newVal.Interface()
