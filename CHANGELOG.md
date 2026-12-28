@@ -1,3 +1,5 @@
+## [9.1.1](https://github.com/Basis-Theory/go-sdk/compare/v9.1.0...v9.1.1) (2026-12-28)
+
 # [9.1.0](https://github.com/Basis-Theory/go-sdk/compare/v9.0.0...v9.1.0) (2026-12-28)
 
 
